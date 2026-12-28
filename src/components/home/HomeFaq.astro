@@ -1,0 +1,29 @@
+---
+import FaqList from '@/components/ui/FaqList.astro';
+import Lines from '@/components/ui/Lines.astro';
+import { whatsappUrl } from '@/config/site';
+import { faqs } from '@/data/faqs';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: t(q), acceptedAnswer: { '@type': 'Answer', text: t(a) } })) };
+---
+<section class="sec bone" id="preguntas">
+  <div class="wrap faq-g">
+    <div class="faq-side">
+      <span class="label">{t('Preguntas frecuentes', 'FAQ')}</span>
+      <Lines text={t('Resuelve tus dudas<br>antes de empezar', 'Get answers<br>before you start')} />
+      <div class="faq-help rv">
+        <h3>{t('¿Tienes otra pregunta?', 'Have another question?')}</h3>
+        <p>{t('Escríbenos y te responde una persona del equipo.', 'Write to us and someone from the team will reply.')}</p>
+        <div class="faq-links">
+          <a class="ulink" href={whatsappUrl(t('Hola, tengo una pregunta.', 'Hi, I have a question.'))} target="_blank" rel="noopener">WhatsApp <i class="arr" aria-hidden="true"></i></a>
+          <a class="ulink" href={localizePath('/contacto', lang)}>{t('Formulario', 'Contact form')} <i class="arr" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+    <FaqList items={faqs} lang={lang} />
+  </div>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+</section>

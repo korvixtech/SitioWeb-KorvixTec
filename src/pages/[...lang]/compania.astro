@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CompanyHero from '@/components/company/CompanyHero.astro';
+import Methodology from '@/components/company/Methodology.astro';
+import Pledges from '@/components/company/Pledges.astro';
+import Purpose from '@/components/company/Purpose.astro';
+import Values from '@/components/company/Values.astro';
+import CtaBanner from '@/components/ui/CtaBanner.astro';
+import { langPaths, useTranslations, type Lang } from '@/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+<BaseLayout lang={lang} page="company" header="solid" title={t('La compañía | KorvixTec, Trujillo', 'The company | KorvixTec, Trujillo')} description={t('Diseñadores, desarrolladores y consultores en Trujillo que construyen software para empresas del Perú y del mundo.', 'Designers, developers and consultants in Trujillo building software for companies in Peru and worldwide.')}>
+  <CompanyHero lang={lang} />
+  <Purpose lang={lang} />
+  <Pledges lang={lang} />
+  <Values lang={lang} />
+  <Methodology lang={lang} />
+  <CtaBanner lang={lang} image="p-coworkers" icon="handshake" flip before={t('Construyamos algo útil', 'Let’s build something useful')} highlight={t('juntos.', 'together.')} />
+</BaseLayout>

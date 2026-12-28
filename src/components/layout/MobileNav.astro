@@ -1,0 +1,49 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Logo from '@/components/ui/Logo.astro';
+import SocialLinks from '@/components/ui/SocialLinks.astro';
+import LangSwitch from './LangSwitch.astro';
+import { navigation } from '@/config/navigation';
+import { site, whatsappUrl } from '@/config/site';
+import { serviceIcons, solutionIcons } from '@/data/icons';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+/** Menú de celular y tablet en dos niveles: el principal y, al tocar Servicios o Soluciones, su panel con accesos. */
+interface Props { lang: Lang; page?: string }
+const { lang, page } = Astro.props;
+const t = useTranslations(lang);
+const to = (href: string) => localizePath(href, lang);
+const icons = { ...serviceIcons, ...solutionIcons };
+const iconOf = (href: string) => icons[href.split(/[/#]/).pop()!];
+---
+<nav class="mnav" id="mnav" aria-label={t('Menú móvil', 'Mobile menu')}>
+  <span class="m-mark" aria-hidden="true"><Logo mark /></span>
+  <div class="m-view m-main on" data-view="main">
+    <ul class="m-links">
+      {navigation.map(({ id, label, href, drop }) => (
+        <li>
+          {drop
+            ? <button class="m-top" type="button" data-open={id}>{t(label)}<i class="arr" aria-hidden="true"></i></button>
+            : <a class="m-top" href={to(href)} aria-current={page === id ? 'page' : undefined}>{t(label)}</a>}
+        </li>
+      ))}
+    </ul>
+    <a class="m-quote" href={to('/cotizador')}>
+      <span><b>{t('Cotizador inteligente', 'Smart quote')}</b>{t('Arma tu proyecto y mira cuánto cuesta', 'Build your project and see the cost')}</span>
+      <i class="arr" aria-hidden="true"></i>
+    </a>
+    <div class="m-foot">
+      <a href={whatsappUrl(t('Hola, quiero más información.', 'Hi, I would like more information.'))} target="_blank" rel="noopener">{site.phone}</a>
+      <LangSwitch lang={lang} />
+      <SocialLinks />
+    </div>
+  </div>
+  {navigation.map(({ id, label, href, drop }) => drop && (
+    <div class="m-view" data-view={id}>
+      <button class="m-back" type="button" data-open="main"><i class="arr" aria-hidden="true"></i>{t('Menú', 'Menu')}</button>
+      <div class="m-head"><h2>{t(label)}</h2><a class="ulink" href={to(href)}>{t('Ver todo', 'See all')}</a></div>
+      <ul class="m-tiles">
+        {drop.columns.flatMap((c) => c.links).map((link) => <li><a href={to(link.href)}><Icon name={iconOf(link.href)} size={30} />{t(link.label)}</a></li>)}
+      </ul>
+    </div>
+  ))}
+</nav>

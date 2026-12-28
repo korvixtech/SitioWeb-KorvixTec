@@ -1,0 +1,33 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Lines from '@/components/ui/Lines.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { solutionIcons } from '@/data/icons';
+import { solutions } from '@/data/solutions';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+/** Fichas grandes que se apilan al bajar. El ancla va aparte porque la ficha es `sticky`. */
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="sec bone"><div class="wrap">
+  <div class="sec-head-row"><div><span class="label">{t('Cómo lo resolvemos', 'How we solve it')}</span><Lines text={t('De tu problema<br>a una solución', 'From your problem<br>to a solution')} /></div>
+    <p class="lead rv" style="max-width:38ch">{t('Seis formas de trabajar mejor. Puedes empezar por una.', 'Six ways to work better. You can start with one.')}</p></div>
+  <div class="ss">
+    {solutions.map((s, i) => (
+      <Fragment>
+        <span class="ss-anchor" id={s.slug}></span>
+        <article class={`ss-card c${i % 3}`} style={`--i:${i}`}>
+          <div class="ss-tx">
+            <p class="ss-q">“{t(s.problem)}”</p>
+            <h3><Icon name={solutionIcons[s.slug]} size={44} />{t(s.name)}</h3>
+            <p class="ss-short">{t(s.short)}</p>
+            <ul>{s.points.map((p) => <li>{t(p)}</li>)}</ul>
+            <a class="ulink" href={localizePath('/contacto?tipo=diagnostico', lang)}>{t('Conversemos sobre esto', 'Let’s talk about this')} <i class="arr" aria-hidden="true"></i></a>
+          </div>
+          <div class="ss-ph"><Photo name={s.image} sizes="(max-width: 900px) 92vw, 620px" /></div>
+        </article>
+      </Fragment>
+    ))}
+  </div>
+</div></section>

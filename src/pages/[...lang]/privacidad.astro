@@ -1,0 +1,8 @@
+---
+import LegalPage from '@/components/legal/LegalPage.astro';
+import { langPaths, useTranslations, type Lang } from '@/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+<LegalPage lang={lang} page="privacidad" title={t('Política de privacidad', 'Privacy policy')} lead={t('Aquí te explicamos qué datos personales recogemos, para qué los usamos y cómo puedes ejercer tus derechos según la Ley N.° 29733.', 'Here we explain what personal data we collect, what we use it for and how to exercise your rights under Peruvian Law No. 29733.')} />

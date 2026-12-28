@@ -1,0 +1,225 @@
+/* ---------- Soluciones en zigzag ---------- */
+.zz-head {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-bottom: clamp(48px, 6vw, 88px);
+  text-align: center;
+}
+.zz-head h2 {
+  font-size: var(--t-h2);
+}
+.zz-card ul,
+.zz-more {
+  padding: 0;
+  list-style: none;
+}
+.zz {
+  display: grid;
+  gap: clamp(56px, 6vw, 88px);
+}
+.zz-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(32px, 4.6vw, 72px);
+}
+.zz-row:nth-child(even) .zz-ph {
+  order: 1;
+}
+.zz-ph {
+  position: relative;
+}
+.zz-img {
+  aspect-ratio: 10 / 8;
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) clamp(64px, 8vw, 120px) var(--radius);
+}
+.zz-row:nth-child(even) .zz-img {
+  border-radius: var(--radius) var(--radius) var(--radius) clamp(64px, 8vw, 120px);
+}
+.zz-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1.28 - 0.28 * var(--z, 1)));
+}
+/* Etiquetas que sobresalen de la foto */
+.zz-chip,
+.zz-fact {
+  position: absolute;
+  z-index: 1;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 22px 44px -18px rgba(23, 4, 51, 0.38);
+}
+.zz-chip {
+  top: 28px;
+  left: -22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px 12px 14px;
+  border-radius: var(--r-m);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.zz-fact {
+  right: -22px;
+  bottom: 36px;
+  max-width: 200px;
+  padding: 16px 20px;
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.zz-row:nth-child(even) .zz-chip {
+  right: -22px;
+  left: auto;
+}
+.zz-row:nth-child(even) .zz-fact {
+  right: auto;
+  left: -22px;
+}
+.zz-fact b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--coral-d);
+  font-family: var(--f-display);
+  font-size: 1.7rem;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+/* Ficha */
+.zz-card {
+  position: relative;
+  padding: clamp(28px, 3.4vw, 52px);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 30px 70px -44px rgba(23, 4, 51, 0.4);
+}
+.zz-n {
+  position: absolute;
+  top: clamp(24px, 3vw, 44px);
+  right: clamp(24px, 3vw, 48px);
+  color: var(--cream-2);
+  font-family: var(--f-display);
+  font-size: clamp(3rem, 5vw, 4.8rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+.zz-card h3 {
+  margin: 24px 0 10px;
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+.zz-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.zz-card h3 a:focus-visible {
+  outline: none;
+}
+.zz-card:has(a:focus-visible) {
+  outline: 3px solid var(--coral);
+  outline-offset: 4px;
+}
+.zz-card > p {
+  max-width: 42ch;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.zz-card ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin: 26px 0 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.zz-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.4;
+}
+.zz-card li::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  background: var(--purple) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 11.4 3 3 6-6.6'/%3E%3C/svg%3E") center / contain;
+}
+.zz-card:hover .arr {
+  transform: translateX(6px);
+}
+/* Resto de soluciones */
+.zz-more {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(48px, 5vw, 76px);
+}
+.zz-more a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 22px 24px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-l);
+  font-weight: 700;
+  transition:
+    background 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+.zz-more .arr {
+  margin-left: auto;
+}
+.zz-more a:hover {
+  border-color: var(--purple);
+  background: var(--purple);
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .zz-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .zz-row:nth-child(even) .zz-ph {
+    order: 0;
+  }
+  .zz-chip,
+  .zz-row:nth-child(even) .zz-chip {
+    top: 16px;
+    right: auto;
+    left: 16px;
+  }
+  .zz-fact,
+  .zz-row:nth-child(even) .zz-fact {
+    right: auto;
+    bottom: -14px;
+    left: 16px;
+    max-width: 176px;
+    padding: 12px 16px;
+  }
+  .zz-fact b {
+    font-size: 1.4rem;
+  }
+  .zz-card ul {
+    gap: 12px;
+    font-size: 0.9rem;
+  }
+  .zz-more {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}

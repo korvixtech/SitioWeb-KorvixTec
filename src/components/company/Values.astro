@@ -1,0 +1,40 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Lines from '@/components/ui/Lines.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { values } from '@/data/company';
+import { useTranslations, type Lang } from '@/i18n';
+/** Lista de valores: al elegir uno se abre su texto y cambia la foto. */
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<section class="sec"><div class="wrap va" data-values>
+  <div class="va-media" aria-hidden="true">
+    {values.map((v, i) => <Photo name={v.image} class={i === 0 ? 'on' : undefined} sizes="(max-width: 1000px) 92vw, 620px" />)}
+  </div>
+  <div class="va-tx">
+    <span class="label">{t('Nuestros valores', 'Our values')}</span>
+    <Lines text={t('Lo que guía<br>cada decisión', 'What guides<br>every decision')} />
+    <div class="va-list">
+      {values.map((v, i) => (
+        <div class:list={['va-item', { on: i === 0 }]}>
+          <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`valor-${i}`}><Icon name={v.icon} size={32} />{t(v.title)}<i aria-hidden="true"></i></button></h3>
+          <div class="va-body" id={`valor-${i}`}><p>{t(v.text)}</p></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div></section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-values]').forEach((root) => {
+    const items = [...root.querySelectorAll('.va-item')];
+    const photos = [...root.querySelectorAll('.va-media img')];
+    items.forEach((item, index) => item.querySelector('button')!.addEventListener('click', () => {
+      items.forEach((other, i) => {
+        other.classList.toggle('on', i === index);
+        other.querySelector('button')!.setAttribute('aria-expanded', String(i === index));
+        photos[i].classList.toggle('on', i === index);
+      });
+    }));
+  });
+</script>

@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '@/lib/images';
+/** Foto local optimizada (webp, varios anchos). */
+interface Props { name: string; alt?: string; sizes?: string; eager?: boolean; class?: string; 'data-px'?: string }
+const { name, alt = '', sizes = '100vw', eager = false, ...rest } = Astro.props;
+const src = photo(name);
+const widths = [400, 800, 1200, 1600, 2000].filter((w) => w < src.width).concat(src.width);
+---
+<Image src={src} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} {...rest} />

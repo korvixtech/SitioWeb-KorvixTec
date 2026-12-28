@@ -1,0 +1,10 @@
+---
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang; items: { label: string; href?: string }[] }
+const { lang, items } = Astro.props;
+const t = useTranslations(lang);
+---
+<nav class="crumbs" aria-label={t('Ruta de navegación', 'Breadcrumb')}>
+  <a href={localizePath('/', lang)}>{t('Inicio', 'Home')}</a>
+  {items.map(({ label, href }) => href ? <a href={localizePath(href, lang)}>{label}</a> : <span aria-current="page">{label}</span>)}
+</nav>

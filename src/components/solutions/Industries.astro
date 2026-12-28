@@ -1,0 +1,13 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Lines from '@/components/ui/Lines.astro';
+import { sectors } from '@/data/company';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<section class="sec night"><div class="wrap in-grid">
+  <div class="in-head"><span class="label">{t('Industrias', 'Industries')}</span><Lines text={t('Tu rubro tiene<br>sus reglas', 'Your industry<br>has its rules')} />
+    <p class="lead rv">{t('Adaptamos cada solución a cómo funciona el tuyo.', 'We adapt each solution to how yours works.')}</p></div>
+  <ul class="in-list">{sectors.map((s, i) => <li class={`rv d${i % 3}`}><Icon name={s.icon} size={44} /><h3>{t(s.title)}</h3><p>{t(s.text)}</p></li>)}</ul>
+</div></section>

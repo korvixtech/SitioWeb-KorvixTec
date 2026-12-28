@@ -1,0 +1,11 @@
+---
+import { localizePath, stripLang, useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const current = stripLang(Astro.url.pathname);
+const path = current.startsWith('/404') ? '/' : current;
+---
+<span class="lang" role="group" aria-label={t('Idioma', 'Language')}>
+  <a href={localizePath(path, 'es')} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined} aria-label="Español">ES</a><span aria-hidden="true">/</span><a href={localizePath(path, 'en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined} aria-label="English">EN</a>
+</span>

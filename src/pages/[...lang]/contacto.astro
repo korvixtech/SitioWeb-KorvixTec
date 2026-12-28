@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactFields from '@/components/forms/ContactFields.astro';
+import Field from '@/components/forms/Field.astro';
+import FormShell from '@/components/forms/FormShell.astro';
+import Privacy from '@/components/forms/Privacy.astro';
+import Crumbs from '@/components/ui/Crumbs.astro';
+import Photo from '@/components/ui/Photo.astro';
+import SocialLinks from '@/components/ui/SocialLinks.astro';
+import { site, whatsappUrl } from '@/config/site';
+import { services } from '@/data/services';
+import { langPaths, localizePath, useTranslations, type Lang } from '@/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+const wa = whatsappUrl(t('Hola, quiero conversar sobre un proyecto.', 'Hi, I would like to talk about a project.'));
+---
+<BaseLayout lang={lang} page="contacto" header="solid" title={t('Contacto | KorvixTec, Trujillo', 'Contact | KorvixTec, Trujillo')} description={t('Cuéntanos tu proyecto y recibe una propuesta en 48 horas. Atendemos en Trujillo y en todo el Perú.', 'Tell us about your project and get a proposal within 48 hours. Based in Trujillo, serving all of Peru.')}>
+  <div class="ct">
+    <aside class="ct-side on-photo">
+      <Photo name="podcast" sizes="(max-width: 1100px) 100vw, 42vw" eager />
+      <div class="in">
+        <Crumbs lang={lang} items={[{ label: t('Contacto', 'Contact') }]} />
+        <h1>{t('Hablemos', 'Let’s talk')}<br />{t('de tu idea', 'about your idea')}</h1>
+        <p class="lead">{t('En 48 horas tendrás una propuesta con alcance, plazos y presupuesto.', 'Within 48 hours you’ll have a proposal with scope, timeline and budget.')}</p>
+        <div class="ct-list">
+          <a href={wa} target="_blank" rel="noopener"><small>WhatsApp</small><b>{site.phone}</b></a>
+          <a href={`mailto:${site.email}`}><small>{t('Correo', 'Email')}</small><b>{site.email}</b></a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Trujillo%2C%20La%20Libertad%2C%20Per%C3%BA" target="_blank" rel="noopener"><small>{t('Ubicación', 'Location')}</small><b>{site.city}</b></a>
+        </div>
+        <SocialLinks />
+      </div>
+    </aside>
+    <section class="ct-form" data-form-box>
+      <div class="ct-body">
+        <span class="label coral" data-kicker data-diagnosis={t('Diagnóstico gratuito', 'Free assessment')}>{t('Solicitud de cotización', 'Quote request')}</span>
+        <h2>{t('Cuéntanos sobre tu proyecto', 'Tell us about your project')}</h2>
+        <p class="muted">{t('Los campos con * son obligatorios.', 'Fields marked with * are required.')}</p>
+        <FormShell name="contacto" lang={lang}>
+          <input type="hidden" name="type" value="cotizacion" data-type />
+          <div class="fgrid">
+            <ContactFields lang={lang} form="contacto" />
+            <fieldset class="fs full"><legend>{t('¿Qué necesitas? Elige uno o más', 'What do you need? Choose one or more')}</legend><div class="chips">{services.map((s) => <label class="chip"><input type="checkbox" name="services" value={t(s.name)} data-service={s.slug} /><span>{t(s.name)}</span></label>)}</div></fieldset>
+            <Field form="contacto" name="timeline" label={t('¿Cuándo quieres empezar?', 'When do you want to start?')} full><select name="timeline"><option>{t('Lo antes posible', 'As soon as possible')}</option><option>{t('En 1 a 3 meses', 'In 1–3 months')}</option><option>{t('En 3 a 6 meses', 'In 3–6 months')}</option><option>{t('Solo estoy explorando', 'I’m just exploring')}</option></select></Field>
+            <Field form="contacto" name="message" label={t('Cuéntanos sobre tu proyecto', 'Tell us about your project')} error={t('Escribe al menos 20 caracteres', 'Write at least 20 characters')} textarea required full />
+            <Privacy lang={lang} />
+          </div>
+          <div class="form-end"><button class="btn" type="submit">{t('Enviar solicitud', 'Send request')} <i class="arr" aria-hidden="true"></i></button><span class="muted" style="font-size:.86rem">{t('Respuesta en menos de 48 horas hábiles.', 'Reply in under 48 business hours.')}</span></div>
+        </FormShell>
+      </div>
+      <div class="success" role="status" tabindex="-1" data-form-ok>
+        <span class="label coral">{t('Solicitud enviada', 'Request sent')}</span>
+        <h2>{t('¡Gracias! Recibimos tu solicitud.', 'Thank you! We received your request.')}</h2>
+        <p class="lead">{t('Te contactaremos en menos de 48 horas hábiles. Si es urgente, escríbenos por WhatsApp.', 'We’ll contact you within 48 business hours. If it’s urgent, write to us on WhatsApp.')}</p>
+        <div class="cta-row"><a class="btn" href={wa} target="_blank" rel="noopener">WhatsApp <i class="arr" aria-hidden="true"></i></a><a class="btn btn-line" href={localizePath('/casos', lang)}>{t('Ver casos de éxito', 'See case studies')}</a></div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+<script>
+  /* Prellena el formulario según el enlace de origen (?servicio=… o ?tipo=diagnostico) */
+  const params = new URLSearchParams(location.search);
+  const service = document.querySelector<HTMLInputElement>(`[data-service="${CSS.escape(params.get('servicio') ?? '')}"]`);
+  if (service) service.checked = true;
+  if (params.get('tipo') === 'diagnostico') {
+    const kicker = document.querySelector<HTMLElement>('[data-kicker]')!;
+    kicker.textContent = kicker.dataset.diagnosis!;
+    document.querySelector<HTMLInputElement>('[data-type]')!.value = 'diagnostico';
+  }
+</script>

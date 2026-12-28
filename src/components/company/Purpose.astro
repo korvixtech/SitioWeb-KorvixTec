@@ -1,0 +1,29 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Lines from '@/components/ui/Lines.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { useTranslations, type Lang } from '@/i18n';
+/** Origen, misión y visión contados como una historia. */
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<section class="sec cp"><div class="wrap cp-grid">
+  <div class="cp-tx">
+    <span class="label">{t('Nuestra historia', 'Our story')}</span>
+    <Lines text={t('Nacimos para que<br>lo digital no sea<br>solo de los grandes', 'We were born so<br>digital isn’t only<br>for the big players')} />
+    <p class="lead rv">{t('KorvixTec nació en Trujillo para ayudar a las empresas del norte del Perú a dar el salto digital. Hoy trabajamos de forma remota con empresas de cualquier país.', 'KorvixTec was born in Trujillo to help companies in northern Peru go digital. Today we work remotely with companies in any country.')}</p>
+    <div class="cp-goal rv d1">
+      <span class="icon-tile"><Icon name="target" size={34} /></span>
+      <div><h3>{t('Nuestra misión', 'Our mission')}</h3><p>{t('Convertir las ideas y procesos de las empresas en software simple, seguro y con resultados medibles.', 'To turn companies’ ideas and processes into simple, secure software with measurable results.')}</p></div>
+    </div>
+  </div>
+  <div class="cp-media">
+    <div class="cp-ph" data-zoom><Photo name="p-emprendedores" alt={t('Dos personas revisando un avance en la computadora', 'Two people reviewing progress on a computer')} sizes="(max-width: 1000px) 92vw, 620px" /></div>
+    <div class="cp-2030 rv d2">
+      <Icon name="flag" size={34} />
+      <b>2030</b>
+      <h3>{t('Nuestra visión', 'Our vision')}</h3>
+      <p>{t('Ser el socio tecnológico de referencia del norte del Perú, por calidad y cercanía.', 'To be the reference technology partner of northern Peru, for quality and closeness.')}</p>
+    </div>
+  </div>
+</div></section>

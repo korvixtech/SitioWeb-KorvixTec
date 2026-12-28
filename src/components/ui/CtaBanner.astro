@@ -1,0 +1,39 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { whatsappUrl } from '@/config/site';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+/** Banner de cierre. Cada página le pasa su propia foto e ícono; `flip` pone la foto a la izquierda. */
+interface Props { lang: Lang; before?: string; highlight?: string; text?: string; button?: string; href?: string; image?: string; icon?: string; focus?: string; flip?: boolean }
+const { lang, ...props } = Astro.props;
+const t = useTranslations(lang);
+const {
+  before = t('¿Tienes una idea o un proceso que te quita tiempo?', 'Have an idea or a process that takes up your time?'),
+  highlight = t('Conversemos.', 'Let’s talk.'),
+  text = t('Cuéntanos tu caso y en 48 horas recibes una propuesta con alcance, plazos y precio.', 'Tell us your case and within 48 hours you get a proposal with scope, timeline and price.'),
+  button = t('Solicitar asesoría', 'Request advice'),
+  href = '/contacto',
+  image = 'p-ideas',
+  icon = 'rocket-launch',
+  focus = '50% 50%',
+  flip = false,
+} = props;
+---
+<section class="cta-wrap">
+  <div class="wrap">
+    <div class:list={['cta-b', 'rv', { flip }]} style={`--focus:${focus}`}>
+      <div class="cta-tx">
+        <h2>{before} <em>{highlight}</em></h2>
+        <p>{text}</p>
+        <div class="cta-act">
+          <a class="btn" href={localizePath(href, lang)}>{button} <i class="arr" aria-hidden="true"></i></a>
+          <a class="ulink" href={whatsappUrl(t('Hola, quiero conversar sobre un proyecto.', 'Hi, I would like to talk about a project.'))} target="_blank" rel="noopener">{t('Escribir por WhatsApp', 'Message us on WhatsApp')}</a>
+        </div>
+      </div>
+      <div class="cta-media">
+        <div class="cta-ph" data-zoom><Photo name={image} sizes="(max-width: 860px) 92vw, 600px" /></div>
+        <span class="cta-ico" aria-hidden="true"><Icon name={icon} size={34} /></span>
+      </div>
+    </div>
+  </div>
+</section>

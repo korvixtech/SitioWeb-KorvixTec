@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuoteBuilder from '@/components/quote/QuoteBuilder.astro';
+import QuoteHero from '@/components/quote/QuoteHero.astro';
+import { langPaths, useTranslations, type Lang } from '@/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+<BaseLayout lang={lang} page="cotizador" header="solid" assistant={false} title={t('Cotizador inteligente | KorvixTec', 'Smart quote | KorvixTec')} description={t('Calcula el precio de tu landing page, página web, tienda virtual o sistema a medida en 3 pasos.', 'Calculate the price of your landing page, website, online store or custom system in 3 steps.')}>
+  <QuoteHero lang={lang} />
+  <QuoteBuilder lang={lang} />
+</BaseLayout>

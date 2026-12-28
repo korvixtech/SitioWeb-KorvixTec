@@ -1,0 +1,22 @@
+---
+import Lines from '@/components/ui/Lines.astro';
+import { beforeAfter } from '@/data/company';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<section class="sec"><div class="wrap">
+  <div class="sec-head-row"><div><span class="label">{t('El cambio', 'The change')}</span><Lines text={t('Así cambia<br>tu día a día', 'How your day<br>to day changes')} /></div></div>
+  <div class="ba">
+    <div class="ba-h" aria-hidden="true"><span>{t('Antes', 'Before')}</span><span>{t('Con KorvixTec', 'With KorvixTec')}</span></div>
+    <ul>
+      {beforeAfter.map((x, i) => (
+        <li class={`rv d${i}`}>
+          <p class="b"><span class="sr-only">{t('Antes: ', 'Before: ')}</span>{t(x.before)}</p>
+          <i class="arr" aria-hidden="true"></i>
+          <p class="a"><span class="sr-only">{t('Después: ', 'After: ')}</span>{t(x.after)}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div></section>

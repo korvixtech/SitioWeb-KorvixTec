@@ -1,0 +1,8 @@
+---
+import LegalPage from '@/components/legal/LegalPage.astro';
+import { langPaths, useTranslations, type Lang } from '@/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+<LegalPage lang={lang} page="terminos" title={t('Términos y condiciones', 'Terms and conditions')} lead={t('Estas condiciones regulan el uso de este sitio y la contratación de servicios de KorvixTec. Al navegar o solicitar una cotización aceptas lo aquí descrito.', 'These terms govern the use of this website and the hiring of KorvixTec services. By browsing or requesting a quote you accept what is described here.')} />

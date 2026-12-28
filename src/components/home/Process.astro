@@ -1,0 +1,21 @@
+---
+import Lines from '@/components/ui/Lines.astro';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+const steps = [
+  [t('Descubrir', 'Discover'), t('Vemos cómo trabaja tu equipo y qué te quita tiempo.', 'We see how your team works and what takes up your time.')],
+  [t('Diseñar', 'Design'), t('Pruebas un prototipo antes de que escribamos código.', 'You test a prototype before we write any code.')],
+  [t('Construir', 'Build'), t('Recibes entregas que funcionan cada dos semanas.', 'You get working deliveries every two weeks.')],
+  [t('Evolucionar', 'Evolve'), t('Lanzamos, medimos y seguimos mejorando con soporte.', 'We launch, measure and keep improving with support.')],
+];
+---
+<section class="sec cream">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div><span class="label">{t('Proceso', 'Process')}</span><Lines text={t('Cuatro pasos,<br>cero sorpresas', 'Four steps,<br>zero surprises')} /></div>
+      <p class="lead rv" style="max-width:40ch">{t('Un solo punto de contacto y un presupuesto que no cambia sin tu aprobación.', 'A single point of contact and a budget that doesn’t change without your approval.')}</p>
+    </div>
+    <div class="proc" data-zoom>{steps.map(([title, text], i) => <div class={`rv d${i}`}><span class="n" aria-hidden="true">0{i + 1}</span><h3>{title}</h3><p>{text}</p></div>)}</div>
+  </div>
+</section>

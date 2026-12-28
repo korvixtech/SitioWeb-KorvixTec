@@ -1,0 +1,26 @@
+---
+import Chat from './Chat.astro';
+import Crumbs from '@/components/ui/Crumbs.astro';
+import Lines from '@/components/ui/Lines.astro';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="qh"><div class="wrap qh-g">
+  <div class="qh-tx">
+    <Crumbs lang={lang} items={[{ label: t('Cotizador inteligente', 'Smart quote') }]} />
+    <Lines as="h1" text={t('Conoce cuánto<br>cuesta tu proyecto<br>en <span class="em">3 pasos</span>', 'Know what your<br>project costs<br>in <span class="em">3 steps</span>')} />
+    <p class="lead rv">{t('Elige un plan y suma solo lo que necesitas. El total se actualiza mientras avanzas.', 'Choose a plan and add only what you need. The total updates as you go.')}</p>
+    <div class="row-btns rv d2"><a class="btn" href="#cotizar">{t('Empezar a cotizar', 'Start my quote')} <i class="arr" aria-hidden="true"></i></a><span class="qh-note">{t('Sin registro · Precios en soles (S/)', 'No sign-up · Prices in soles (S/)')}</span></div>
+  </div>
+  <div class="qt-chat rv d1">
+    <h2>{t('O pregúntale al asistente', 'Or ask the assistant')}</h2>
+    <p>{t('Describe tu negocio y arma la cotización por ti.', 'Describe your business and it builds the quote for you.')}</p>
+    <Chat lang={lang} mode="quote" />
+  </div>
+</div></section>
+<script>
+  import { initChat } from '@/scripts/assistant/chat';
+  document.querySelectorAll<HTMLElement>('[data-chat][data-mode="quote"]').forEach((el) => initChat(el));
+</script>

@@ -1,0 +1,18 @@
+---
+import { useTranslations, type Lang } from '@/i18n';
+/** Carrusel con desplazamiento nativo: funciona con dedo, teclado, botones y sin JavaScript. */
+interface Props { lang: Lang; label: string; total: number; class?: string }
+const { lang, label, total, class: className } = Astro.props;
+const t = useTranslations(lang);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<div class:list={['car', className]} data-carousel role="group" aria-roledescription={t('carrusel', 'carousel')} aria-label={label}>
+  <div class="car-track" data-track tabindex="0"><slot /></div>
+  <div class="car-ui">
+    <span class="car-count"><b data-current>01</b> / {pad(total)}</span>
+    <span class="car-bar" aria-hidden="true"><i data-bar style={`--n:${total}`}></i></span>
+    <button class="car-btn" type="button" data-prev aria-label={t('Anterior', 'Previous')}><i class="arr" aria-hidden="true"></i></button>
+    <button class="car-btn" type="button" data-next aria-label={t('Siguiente', 'Next')}><i class="arr" aria-hidden="true"></i></button>
+  </div>
+</div>
+<script>import '@/scripts/carousel';</script>

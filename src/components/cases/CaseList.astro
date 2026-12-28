@@ -1,0 +1,37 @@
+---
+import CaseCard from './CaseCard.astro';
+import { caseCategories, cases } from '@/data/cases';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const filters = [{ id: 'all', name: { es: 'Todos', en: 'All' }, total: cases.length }, ...caseCategories.map((c) => ({ ...c, total: cases.filter((x) => x.category === c.id).length }))].filter((f) => f.total);
+---
+<div data-cases>
+  <div class="cs-bar"><div class="wrap"><div class="filters" role="group" aria-label={t('Filtrar por categoría', 'Filter by category')}>
+    {filters.map((f) => <button class="filter" type="button" data-filter={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}>{t(f.name)}<sup>{f.total}</sup></button>)}
+    <span class="f-count" role="status"><span data-count-label>{cases.length}</span> {t('en pantalla', 'shown')}</span>
+  </div></div></div>
+  <section style="padding-bottom:var(--section)"><div class="wrap"><h2 class="sr-only">{t('Todos los casos', 'All cases')}</h2><div class="cs-list">{cases.map((item) => <CaseCard lang={lang} item={item} />)}</div></div></section>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cases]');
+  if (root) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-category]')];
+    const apply = (id: string) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+      const update = () => cards.forEach((c) => { c.hidden = id !== 'all' && c.dataset.category !== id; });
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(update).ready.catch(() => {}); else update();
+      root.querySelector('[data-count-label]')!.textContent = String(cards.filter((c) => id === 'all' || c.dataset.category === id).length);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      apply(b.dataset.filter!);
+      const url = new URL(location.href);
+      if (b.dataset.filter === 'all') url.searchParams.delete('cat'); else url.searchParams.set('cat', b.dataset.filter!);
+      history.replaceState(null, '', url);
+    }));
+    const initial = new URLSearchParams(location.search).get('cat');
+    if (initial && buttons.some((b) => b.dataset.filter === initial)) apply(initial);
+  }
+</script>

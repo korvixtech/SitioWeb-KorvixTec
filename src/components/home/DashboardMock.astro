@@ -1,0 +1,13 @@
+---
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+const bars = [40, 62, 48, 75, 58, 88, 70, 94];
+---
+<div class="ui">
+  <div class="side"><i></i><i></i><i></i><i></i></div>
+  <div class="main">
+    <div class="kpis"><div><b>1,284</b>{t('Pedidos', 'Orders')}</div><div><b>96%</b>{t('A tiempo', 'On time')}</div><div><b>S/ 48k</b>{t('Ventas', 'Sales')}</div></div>
+    <div class="chart">{bars.map((h) => <i style={`height:${h}%`}></i>)}</div>
+  </div>
+</div>

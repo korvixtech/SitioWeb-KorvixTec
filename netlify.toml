@@ -1,0 +1,67 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+# Enlaces del sitio anterior
+[[redirects]]
+  from = "/servicio.html"
+  query = { s = ":s" }
+  to = "/servicios/:s/"
+[[redirects]]
+  from = "/caso.html"
+  query = { c = ":c" }
+  to = "/casos/:c/"
+[[redirects]]
+  from = "/servicio.html"
+  to = "/servicios/"
+[[redirects]]
+  from = "/caso.html"
+  to = "/casos/"
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+[[redirects]]
+  from = "/servicios.html"
+  to = "/servicios/"
+[[redirects]]
+  from = "/soluciones.html"
+  to = "/soluciones/"
+[[redirects]]
+  from = "/casos.html"
+  to = "/casos/"
+[[redirects]]
+  from = "/compania.html"
+  to = "/compania/"
+[[redirects]]
+  from = "/contacto.html"
+  to = "/contacto/"
+[[redirects]]
+  from = "/cotizador.html"
+  to = "/cotizador/"
+[[redirects]]
+  from = "/terminos.html"
+  to = "/terminos/"
+[[redirects]]
+  from = "/privacidad.html"
+  to = "/privacidad/"

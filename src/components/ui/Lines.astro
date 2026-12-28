@@ -1,0 +1,6 @@
+---
+/** Título partido en líneas (separadas con <br>) que suben al aparecer. */
+interface Props { text: string; as?: 'h1' | 'h2' | 'p'; class?: string }
+const { text, as: Tag = 'h2', class: className } = Astro.props;
+---
+<Tag class:list={['lines', className]} data-reveal>{text.split('<br>').map((line) => <><span class="ln"><span set:html={line} /></span>{' '}</>)}</Tag>

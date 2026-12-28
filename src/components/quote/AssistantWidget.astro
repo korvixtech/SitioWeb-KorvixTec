@@ -1,0 +1,36 @@
+---
+import Logo from '@/components/ui/Logo.astro';
+import Chat from './Chat.astro';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<div data-assist>
+  <button class="as-open" type="button" aria-expanded="false" aria-controls="as-panel" data-open><Logo mark /><span>{t('Asistente', 'Assistant')}</span></button>
+  <section class="as-panel" id="as-panel" role="dialog" aria-label={t('Asistente de KorvixTec', 'KorvixTec assistant')} hidden data-panel>
+    <header class="as-head">
+      <Logo mark /><strong>{t('Asistente de KorvixTec', 'KorvixTec assistant')}</strong>
+      <button type="button" aria-label={t('Cerrar', 'Close')} data-close><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="2" /></svg></button>
+    </header>
+    <Chat lang={lang} mode="widget" />
+  </section>
+</div>
+<script>
+  import { initChat } from '@/scripts/assistant/chat';
+  const root = document.querySelector<HTMLElement>('[data-assist]');
+  if (root) {
+    const open = root.querySelector<HTMLButtonElement>('[data-open]')!;
+    const panel = root.querySelector<HTMLElement>('[data-panel]')!;
+    const chat = initChat(root.querySelector<HTMLElement>('[data-chat]')!);
+    const toggle = (show: boolean) => {
+      panel.hidden = !show;
+      open.hidden = show;
+      open.setAttribute('aria-expanded', String(show));
+      if (show) chat.focus(); else open.focus();
+    };
+    open.addEventListener('click', () => toggle(true));
+    root.querySelector('[data-close]')!.addEventListener('click', () => toggle(false));
+    panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+  }
+</script>

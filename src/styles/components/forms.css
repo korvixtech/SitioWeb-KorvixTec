@@ -1,0 +1,170 @@
+/* ---------- Formularios ---------- */
+.fld {
+  position: relative;
+  display: block;
+}
+.fld input,
+.fld select,
+.fld textarea {
+  width: 100%;
+  height: 56px;
+  padding: 22px 16px 6px;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.97rem;
+  color: var(--ink);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.fld textarea {
+  height: 150px;
+  padding-top: 28px;
+  resize: vertical;
+  display: block;
+}
+.fld select {
+  appearance: none;
+  padding-top: 20px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%232B0859' stroke-width='1.6'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E")
+    no-repeat right 16px center;
+  cursor: pointer;
+}
+.fld .fl {
+  position: absolute;
+  left: 17px;
+  top: 17px;
+  font-size: 0.95rem;
+  color: var(--muted);
+  pointer-events: none;
+  transform-origin: left top;
+  transition:
+    transform 0.35s var(--ease),
+    color 0.3s;
+}
+.fld input:focus ~ .fl,
+.fld input:not(:placeholder-shown) ~ .fl,
+.fld textarea:focus ~ .fl,
+.fld textarea:not(:placeholder-shown) ~ .fl,
+.fld select ~ .fl {
+  transform: translateY(-10px) scale(0.76);
+}
+.fld input:hover,
+.fld textarea:hover,
+.fld select:hover {
+  border-color: #b9aec6;
+}
+.fld input:focus,
+.fld textarea:focus,
+.fld select:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(43, 8, 89, 0.1);
+}
+.fld input:focus ~ .fl,
+.fld textarea:focus ~ .fl {
+  color: var(--purple);
+}
+.fld input:disabled {
+  background: #f4f1f6;
+  color: #a89eb4;
+}
+.fld .msg {
+  display: none;
+  font-size: 0.78rem;
+  color: var(--error);
+  margin-top: 6px;
+}
+.fld.err input,
+.fld.err textarea {
+  border-color: var(--error);
+}
+.fld.err .msg {
+  display: block;
+}
+.fld.okk input,
+.fld.okk textarea {
+  border-color: var(--success);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  position: relative;
+}
+.chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.chip input:hover + span {
+  border-color: var(--purple);
+}
+.chip input:checked + span {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+}
+.chip input:focus-visible + span {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 0.86rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.check input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin: 1px 0 0;
+  border: 1.5px solid #b9aec6;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+.check input:checked {
+  background: var(--coral);
+  border-color: var(--coral);
+}
+.check input:checked::after {
+  content: "";
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.check.err input {
+  border-color: var(--error);
+}

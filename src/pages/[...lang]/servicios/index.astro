@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServiceAccordion from '@/components/services/ServiceAccordion.astro';
+import Crumbs from '@/components/ui/Crumbs.astro';
+import CtaBanner from '@/components/ui/CtaBanner.astro';
+import Lines from '@/components/ui/Lines.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { langPaths, useTranslations, type Lang } from '@/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+<BaseLayout lang={lang} page="services" header="solid" title={t('Servicios de software y páginas web | KorvixTec', 'Software and website services | KorvixTec')} description={t('Páginas web, sistemas a medida, tiendas virtuales, apps, tarjetas virtuales, IA y soporte para empresas en Perú.', 'Websites, custom systems, online stores, apps, virtual cards, AI and support for companies in Peru.')}>
+  <section class="sv-hero">
+    <div class="wrap">
+      <Crumbs lang={lang} items={[{ label: t('Servicios', 'Services') }]} />
+      <div class="g12">
+        <Lines as="h1" class="mega-title" text={t('Diez oficios,<br>un solo <span class="em">equipo</span>', 'Ten crafts,<br>one <span class="em">team</span>')} />
+        <p class="lead rv d2">{t('Del primer boceto al soporte después del lanzamiento. Hablas con las mismas personas durante todo el proyecto.', 'From the first sketch to support after launch. You talk to the same people throughout the project.')}</p>
+      </div>
+      <div class="strip">
+        <div class="mask"><Photo name="equipo-plan" alt={t('Dos especialistas con una laptop', 'Two specialists with a laptop')} sizes="(max-width: 760px) 92vw, 560px" eager /></div>
+        <div class="mask"><Photo name="p-ecommerce-hombre" alt={t('Emprendedor gestionando su tienda en línea', 'Entrepreneur managing an online store')} sizes="(max-width: 760px) 45vw, 340px" /></div>
+        <div class="mask"><Photo name="p-pago-celular" alt={t('Clienta pagando con su celular', 'Customer paying with a phone')} sizes="(max-width: 760px) 45vw, 440px" /></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head-row"><div><span class="label">{t('Índice', 'Index')}</span><Lines text={t('Elige un servicio<br>para ver el detalle', 'Choose a service<br>to see the detail')} /></div></div>
+      <ServiceAccordion lang={lang} />
+    </div>
+  </section>
+  <CtaBanner lang={lang} image="uiux" icon="compass-tool" flip before={t('¿No sabes por dónde empezar?', 'Not sure where to start?')} highlight={t('Te ayudamos a priorizar.', 'We help you prioritize.')} text={t('En un diagnóstico gratuito de 30 minutos vemos qué te conviene hacer primero.', 'In a free 30-minute assessment we see what you should do first.')} button={t('Agendar diagnóstico', 'Book an assessment')} href="/contacto?tipo=diagnostico" />
+</BaseLayout>

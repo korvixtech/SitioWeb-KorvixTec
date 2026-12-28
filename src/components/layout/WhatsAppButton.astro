@@ -1,0 +1,10 @@
+---
+import { brandIcons } from '@/data/brandIcons';
+import { whatsappUrl } from '@/config/site';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<a class="wa-float" href={whatsappUrl(t('Hola, quiero más información sobre sus servicios.', 'Hi, I would like more information about your services.'))} target="_blank" rel="noopener" aria-label={t('Escríbenos por WhatsApp', 'Message us on WhatsApp')}>
+  <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d={brandIcons.whatsapp} /></svg>
+</a>

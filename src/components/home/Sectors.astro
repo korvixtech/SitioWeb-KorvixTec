@@ -1,0 +1,19 @@
+---
+import Lines from '@/components/ui/Lines.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { sectors } from '@/data/company';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<section class="sec sec-sectors">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div><span class="label">{t('Sectores', 'Sectors')}</span><Lines text={t('Cada industria tiene<br>sus propias reglas', 'Every industry has<br>its own rules')} /></div>
+      <p class="lead rv" style="max-width:40ch">{t('Adaptamos la solución a cómo funciona la tuya.', 'We adapt the solution to how yours works.')}</p>
+    </div>
+    <ul class="sector-grid">
+      {sectors.map((s, i) => <li class={`sc rv d${i % 3}`}><div class="sc-ph"><Photo name={s.image} sizes="(max-width: 620px) 92vw, 420px" /></div><div class="sc-tx"><h3>{t(s.title)}</h3><p>{t(s.text)}</p></div></li>)}
+    </ul>
+  </div>
+</section>

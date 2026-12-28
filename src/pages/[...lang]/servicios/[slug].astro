@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServiceHero from '@/components/services/ServiceHero.astro';
+import CtaBanner from '@/components/ui/CtaBanner.astro';
+import FaqList from '@/components/ui/FaqList.astro';
+import Lines from '@/components/ui/Lines.astro';
+import { services } from '@/data/services';
+import type { PlanId, Service } from '@/data/types';
+import { langPaths, localizePath, useTranslations, type Lang } from '@/i18n';
+import { getPlan } from '@/lib/quote';
+
+export const getStaticPaths = () => langPaths().flatMap(({ params, props }) => services.map((service, index) => ({ params: { ...params, slug: service.slug }, props: { ...props, service, index } })));
+const { lang, service, index } = Astro.props as { lang: Lang; service: Service; index: number };
+const t = useTranslations(lang);
+const name = t(service.name);
+const next = services[(index + 1) % services.length];
+
+const planByService: Record<string, PlanId> = { 'desarrollo-web': 'web', ecommerce: 'tienda', 'software-a-medida': 'sistema', 'sistemas-empresariales': 'sistema', 'apps-moviles': 'app', 'tarjetas-virtuales': 'tarjeta' };
+const plan = getPlan(planByService[service.slug]);
+
+const stepTexts = [
+  t('Entendemos objetivos, usuarios y restricciones.', 'We understand goals, users and constraints.'),
+  t('Definimos la solución y la validamos contigo.', 'We define the solution and validate it with you.'),
+  t('Construimos con entregas visibles cada dos semanas.', 'We build with visible deliveries every two weeks.'),
+  t('Lanzamos, medimos y acompañamos la mejora.', 'We launch, measure and support improvement.'),
+];
+const faq = [...service.faq,
+  { q: { es: '¿Cuánto cuesta?', en: 'How much does it cost?' }, a: { es: 'Depende del alcance. Tras un diagnóstico gratuito recibes una propuesta con precio por etapa y sin costos ocultos.', en: 'It depends on scope. After a free assessment you get a proposal priced per stage, with no hidden costs.' } },
+  { q: { es: '¿Qué pasa después de la entrega?', en: 'What happens after delivery?' }, a: { es: 'Ofrecemos soporte, mantenimiento y mesa de ayuda con tiempos de respuesta acordados.', en: 'We offer support, maintenance and a help desk with agreed response times.' } },
+];
+---
+<BaseLayout lang={lang} page="services" header="solid" title={`${name} ${t('en Perú', 'in Peru')} | KorvixTec`} description={t(service.description).slice(0, 158)}>
+  <ServiceHero lang={lang} service={service} variant={index % 2 === 0 ? 'split' : 'pano'} plan={plan} />
+  <section class="sec"><div class="wrap intro2">
+    <div class="l"><span class="label">{t('Qué hacemos', 'What we do')}</span><p class="big rv">{t(service.description)}</p></div>
+    <div class="r"><h2 class="label">{t('Beneficios', 'Benefits')}</h2><ul class="ben" style="margin-top:22px">{service.benefits.map((b, i) => <li class={`rv d${i % 3}`}><i aria-hidden="true">0{i + 1}</i>{t(b)}</li>)}</ul></div>
+  </div></section>
+  <section class="sec night"><div class="wrap">
+    <div class="sec-head-row"><div><span class="label">{t('Problemas que resolvemos', 'Problems we solve')}</span><Lines text={t('¿Te suena<br>familiar?', 'Sound<br>familiar?')} /></div></div>
+    <div class="probs">{service.problems.map((p, i) => <div class={`rv d${i}`}><span class="x" aria-hidden="true">×</span><p>{t(p)}</p></div>)}</div>
+  </div></section>
+  <section class="sec bone"><div class="wrap">
+    <div class="sec-head-row"><div><span class="label">{t('Proceso', 'Process')}</span><Lines text={t('Cómo lo<br>trabajamos', 'How we<br>work on it')} /></div><p class="lead rv" style="max-width:36ch">{t('Un solo punto de contacto y demos frecuentes de principio a fin.', 'A single point of contact and frequent demos from start to finish.')}</p></div>
+    <div class="steps-h">{service.steps.map((s, i) => <div class={`rv d${i}`} data-n={`0${i + 1}`}><h3>{t(s)}</h3><p>{stepTexts[i]}</p></div>)}</div>
+  </div></section>
+  <section class="sec"><div class="wrap faq-g">
+    <div><span class="label">{t('Preguntas frecuentes', 'FAQ')}</span><h2>{t('Antes de empezar', 'Before we start')}</h2></div>
+    <FaqList items={faq} lang={lang} />
+  </div></section>
+  <CtaBanner lang={lang} image="p-sonrisa-laptop" icon="file-text" focus="85% 50%" before={t('¿Listo para empezar?', 'Ready to start?')} highlight={t('Cuéntanos tu proyecto.', 'Tell us about your project.')} href={`/contacto?servicio=${service.slug}`} button={t('Solicitar cotización', 'Request a quote')} />
+  <section><div class="wrap"><a class="next-link" href={localizePath(`/servicios/${next.slug}`, lang)}><div><small>{t('Siguiente servicio', 'Next service')}</small><b>{t(next.name)}</b></div><i class="arr" aria-hidden="true"></i></a></div></section>
+</BaseLayout>

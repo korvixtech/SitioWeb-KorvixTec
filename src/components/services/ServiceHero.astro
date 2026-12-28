@@ -1,0 +1,41 @@
+---
+import Crumbs from '@/components/ui/Crumbs.astro';
+import Lines from '@/components/ui/Lines.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { whatsappUrl } from '@/config/site';
+import { formatPrice } from '@/data/plans';
+import type { Plan, Service } from '@/data/types';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+/** Dos composiciones del diseño original: foto a la izquierda (split) o panorámica (pano). */
+interface Props { lang: Lang; service: Service; variant: 'split' | 'pano'; plan?: Plan }
+const { lang, service, variant, plan } = Astro.props;
+const t = useTranslations(lang);
+const name = t(service.name);
+const crumbs = [{ label: t('Servicios', 'Services'), href: '/servicios' }, { label: name }];
+const quoteUrl = localizePath(plan ? `/cotizador?plan=${plan.id}` : `/contacto?servicio=${service.slug}`, lang);
+const waUrl = whatsappUrl(t(`Hola, quiero información sobre ${name}.`, `Hi, I would like information about ${name}.`));
+---
+{variant === 'split' ? (
+  <section class="split-hero">
+    <div class="ph"><Photo name={service.image} alt={name} sizes="(max-width: 1100px) 100vw, 50vw" eager /></div>
+    <div class="tx">
+      <Crumbs lang={lang} items={crumbs} />
+      <h1 style="margin-top:22px">{name}</h1>
+      <p class="vprop">{t(service.value)}</p>
+      {plan?.price && <p class="sv-price">{plan.from ? t('Desde', 'From') : t('Precio', 'Price')} <b>{formatPrice(plan.price)}</b></p>}
+      <div class="cta-row"><a class="btn" href={quoteUrl}>{t('Cotizar este servicio', 'Get a quote')} <i class="arr" aria-hidden="true"></i></a><a class="btn btn-line" href={waUrl} target="_blank" rel="noopener">WhatsApp</a></div>
+    </div>
+  </section>
+) : (
+  <section class="svh-pano"><div class="wrap">
+    <div class="top">
+      <div><Crumbs lang={lang} items={crumbs} /><Lines as="h1" text={name} /></div>
+      <div>
+        <p class="vprop">{t(service.value)}</p>
+        {plan?.price && <p class="sv-price">{plan.from ? t('Desde', 'From') : t('Precio', 'Price')} <b>{formatPrice(plan.price)}</b></p>}
+        <div class="cta-row"><a class="btn" href={quoteUrl}>{t('Cotizar este servicio', 'Get a quote')} <i class="arr" aria-hidden="true"></i></a><a class="btn btn-line" href={waUrl} target="_blank" rel="noopener">WhatsApp</a></div>
+      </div>
+    </div>
+    <div class="pano shape rv"><Photo name={service.image} alt={name} sizes="92vw" eager data-px=".06" /></div>
+  </div></section>
+)}

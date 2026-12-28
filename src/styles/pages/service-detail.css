@@ -1,0 +1,205 @@
+/* ===== Detalle de servicio v2.1 ===== */
+.svh-pano h1 {
+  font-size: var(--t-hero);
+  margin: 20px 0 22px;
+}
+.svh-pano {
+  padding: calc(var(--hdr) + clamp(30px, 5vw, 70px)) 0 clamp(50px, 6vw, 90px);
+}
+.svh-pano .top {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--gutter);
+  align-items: end;
+  margin-bottom: clamp(30px, 4vw, 56px);
+}
+.svh-pano .pano {
+  position: relative;
+  aspect-ratio: 21/8;
+  border-radius: var(--radius);
+}
+.svh-pano .pano .float-card {
+  right: 4%;
+  bottom: -8%;
+}
+.vprop {
+  font-family: var(--f-display);
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  color: var(--purple);
+  border-left: 3px solid var(--coral);
+  padding-left: 18px;
+  margin-bottom: 22px;
+}
+.cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.intro2 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+  row-gap: 40px;
+}
+.intro2 .l {
+  grid-column: 1 / span 5;
+}
+.intro2 .l p.big {
+  font-family: var(--f-display);
+  font-size: clamp(1.4rem, 2.3vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+  margin-top: 22px;
+}
+.intro2 .r {
+  grid-column: 7 / span 6;
+}
+.ben {
+  border-top: 1px solid var(--ink);
+}
+.ben li {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-2);
+  font-family: var(--f-display);
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.ben {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ben li i {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-s);
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 0.85rem;
+  color: var(--coral);
+  font-weight: 600;
+  transition:
+    transform 0.6s var(--ease),
+    background 0.4s,
+    color 0.4s;
+}
+.ben li:hover i {
+  transform: rotate(-12deg);
+  background: var(--coral);
+  color: #fff;
+}
+.probs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: 10px;
+}
+.probs > div {
+  padding-top: 26px;
+  border-top: 1px solid currentColor;
+}
+.night .probs > div {
+  border-color: rgba(252, 234, 213, 0.25);
+}
+.probs .x {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+.probs p {
+  font-family: var(--f-display);
+  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.steps-h {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gutter);
+  padding-top: 54px;
+}
+.steps-h::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18px;
+  border-top: 1px dashed var(--line-2);
+}
+.steps-h > div {
+  position: relative;
+}
+.steps-h > div::before {
+  content: attr(data-n);
+  position: absolute;
+  top: -54px;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--purple);
+  color: var(--cream);
+  font: 600 0.8rem var(--f-display);
+}
+.steps-h h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+.steps-h p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.night .steps-h p {
+  color: rgba(252, 234, 213, 0.7);
+}
+.night .steps-h > div::before {
+  background: var(--coral);
+}
+@media (max-width: 1100px) {
+  .intro2 .l,
+  .intro2 .r {
+    grid-column: 1/-1;
+  }
+  .svh-pano .top {
+    grid-template-columns: 1fr;
+  }
+  .probs {
+    grid-template-columns: 1fr;
+  }
+  .steps-h {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 70px;
+  }
+}
+@media (max-width: 760px) {
+  .svh-pano .pano {
+    aspect-ratio: 4/3;
+  }
+  .steps-h {
+    grid-template-columns: 1fr;
+  }
+}

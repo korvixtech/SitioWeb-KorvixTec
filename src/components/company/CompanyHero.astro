@@ -1,0 +1,33 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Crumbs from '@/components/ui/Crumbs.astro';
+import Lines from '@/components/ui/Lines.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const facts = [
+  { icon: 'map-trifold', title: t('Trujillo, Perú', 'Trujillo, Peru'), text: t('Nuestra base', 'Our home base') },
+  { icon: 'video-camera', title: t('Trabajo remoto', 'Remote work'), text: t('Con empresas de cualquier país', 'With companies in any country') },
+  { icon: 'file-text', title: t('48 horas', '48 hours'), text: t('Para tener tu propuesta', 'To get your proposal') },
+];
+---
+<section class="ch">
+  <div class="wrap">
+    <Crumbs lang={lang} items={[{ label: t('Compañía', 'Company') }]} />
+    <div class="ch-top">
+      <Lines as="h1" text={t('Un equipo joven<br>con un oficio <span class="em">serio</span>', 'A young team<br>with a serious <span class="em">craft</span>')} />
+      <div class="rv d1">
+        <p class="lead">{t('Diseñamos y construimos software a medida, y nos quedamos contigo cuando ya está funcionando.', 'We design and build custom software, and we stay with you once it is up and running.')}</p>
+        <a class="ulink" href={localizePath('/casos', lang)}>{t('Mira lo que hemos hecho', 'See what we’ve done')} <i class="arr" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="ch-media">
+      <div class="ch-ph" data-zoom><Photo name="latino-equipo" alt={t('Equipo de trabajo reunido frente a laptops', 'Team gathered around laptops')} sizes="(max-width: 1400px) 95vw, 1320px" eager /></div>
+      <ul class="ch-facts rv d2">
+        {facts.map((f) => <li><Icon name={f.icon} size={34} /><div><b>{f.title}</b><span>{f.text}</span></div></li>)}
+      </ul>
+    </div>
+  </div>
+</section>

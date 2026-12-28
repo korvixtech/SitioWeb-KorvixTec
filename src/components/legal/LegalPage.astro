@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Crumbs from '@/components/ui/Crumbs.astro';
+import { legal } from '@/data/legal';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang; page: keyof typeof legal; title: string; lead: string }
+const { lang, page, title, lead } = Astro.props;
+const t = useTranslations(lang);
+const sections = legal[page].map(({ title, blocks }) => {
+  const items = blocks.filter((b) => b.type === 'li');
+  const firstItem = blocks.findIndex((b) => b.type === 'li');
+  const paragraphs = blocks.filter((b) => b.type === 'p');
+  const split = items.length ? blocks.slice(0, firstItem).length : paragraphs.length;
+  return { title, before: paragraphs.slice(0, split), items, after: paragraphs.slice(split) };
+});
+---
+<BaseLayout lang={lang} page={page} header="solid" title={`${title} | KorvixTec`} description={lead.slice(0, 158)}>
+  <section class="legal-hero"><div class="wrap">
+    <Crumbs lang={lang} items={[{ label: title }]} />
+    <h1>{title}</h1>
+    <p class="lead" style="max-width:62ch">{lead}</p>
+    <p style="margin-top:14px;font-size:.88rem">{t('Última actualización: diciembre de 2026', 'Last updated: December 2026')}</p>
+  </div></section>
+  <div class="wrap legal">
+    <nav class="legal-toc" aria-label={t('Contenido', 'Contents')}><b>{t('Contenido', 'Contents')}</b>{sections.map((s, i) => <a href={`#s${i + 1}`}>{t(s.title)}</a>)}</nav>
+    <div class="legal-body">
+      {sections.map((s, i) => <section id={`s${i + 1}`}><h2><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{t(s.title)}</h2>{s.before.map((b) => <p>{t(b.text)}</p>)}{s.items.length > 0 && <ul>{s.items.map((b) => <li>{t(b.text)}</li>)}</ul>}{s.after.map((b) => <p>{t(b.text)}</p>)}</section>)}
+    </div>
+  </div>
+</BaseLayout>

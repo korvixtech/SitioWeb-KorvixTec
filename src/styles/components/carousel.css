@@ -1,0 +1,69 @@
+/* ---------- Carrusel ---------- */
+.car-track {
+  position: relative;
+  display: flex;
+  gap: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.car-track::-webkit-scrollbar {
+  display: none;
+}
+.car-track > * {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.car-ui {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(26px, 3vw, 44px);
+}
+.car-count {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.car-bar {
+  flex: 1;
+  height: 2px;
+  background: var(--line-2);
+  overflow: hidden;
+}
+.car-bar i {
+  display: block;
+  height: 100%;
+  width: calc(100% / var(--n));
+  background: var(--coral);
+  transform: translateX(calc(var(--i, 0) * 100%));
+  transition: transform 0.6s var(--ease);
+}
+.car-btn {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 46px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--line-2);
+  transition:
+    background 0.35s,
+    color 0.35s,
+    box-shadow 0.35s;
+}
+.car-btn:hover {
+  background: var(--purple);
+  color: #fff;
+  box-shadow: none;
+}
+.car-btn[data-prev] .arr {
+  transform: rotate(180deg);
+}
+html:not(.js) .car-ui {
+  display: none;
+}
+
+/* Casos en el inicio */

@@ -1,0 +1,37 @@
+:root {
+  --purple: #2b0859;
+  --coral: #ff2e54;
+  --cream: #fcead5;
+  --ink: #170433;
+  --ink-2: #3a2a52;
+  --muted: #6e6480;
+  --line: #e9e3ee;
+  --line-2: #d9d0e2;
+  --paper: #ffffff;
+  --bone: #fbf6f0;
+  --cream-2: #f7e2c9;
+  --coral-d: #e5173e;
+  --purple-2: #3d1477;
+  --success: #1f8a55;
+  --error: #d92d4b;
+  --f-display: "Geist Variable", "Manrope Variable", system-ui, sans-serif;
+  --f-body: "Manrope Variable", system-ui, sans-serif;
+  --f-brand: "Geist Variable", system-ui, sans-serif;
+  --t-mega: clamp(3.4rem, 9.2vw, 9.5rem);
+  --t-hero: clamp(2.9rem, 6.4vw, 6.6rem);
+  --t-h1: clamp(2.5rem, 5vw, 4.9rem);
+  --t-h2: clamp(2rem, 3.7vw, 3.6rem);
+  --t-h3: clamp(1.4rem, 2vw, 1.9rem);
+  --t-lead: clamp(1.06rem, 1.25vw, 1.24rem);
+  --container: 1320px;
+  --margin: clamp(20px, 4.4vw, 72px);
+  --gutter: clamp(16px, 2vw, 28px);
+  --section: clamp(76px, 9vw, 144px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --hdr: 84px;
+  --r-s: 12px;
+  --r-m: 18px;
+  --r-l: 24px;
+  --radius: clamp(20px, 2.4vw, 32px);
+}

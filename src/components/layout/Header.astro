@@ -1,0 +1,51 @@
+---
+import Logo from '@/components/ui/Logo.astro';
+import Photo from '@/components/ui/Photo.astro';
+import LangSwitch from './LangSwitch.astro';
+import MobileNav from './MobileNav.astro';
+import { navigation } from '@/config/navigation';
+import { site } from '@/config/site';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang; page?: string; variant: 'over' | 'solid' }
+const { lang, page, variant } = Astro.props;
+const t = useTranslations(lang);
+const to = (href: string) => localizePath(href, lang);
+---
+<header class:list={['hdr', variant]} data-header={variant}>
+  <div class="wrap hdr-in">
+    <a class="logo" href={to('/')} aria-label={`${site.name} — ${t('Inicio', 'Home')}`}><Logo /></a>
+    <nav class="hdr-nav" aria-label={t('Principal', 'Main')}>
+      <ul class="nav">
+        {navigation.map(({ id, label, href, drop }) => drop ? (
+          <li class="has-drop">
+            <button class:list={['nav-a', { current: page === id }]} type="button" aria-expanded="false" aria-controls={`drop-${id}`}>{t(label)}<i class="chev" aria-hidden="true"></i></button>
+            <div class="drop" id={`drop-${id}`}>
+              {drop.columns.map(({ title, links }, i) => (
+                <div class="drop-col">
+                  <p class="drop-t">{t(title)}</p>
+                  {links.map((link) => <a href={to(link.href)}>{t(link.label)}</a>)}
+                  {i === drop.columns.length - 1 && <a class="drop-all" href={to(href)}>{t(drop.all)} <i class="arr" aria-hidden="true"></i></a>}
+                </div>
+              ))}
+              <a class="drop-feat" href={to(drop.feature.href)}>
+                <Photo name={drop.feature.image} sizes="360px" />
+                <span class="label">{t(drop.feature.label)}</span><b>{t(drop.feature.title)}</b>
+                <span class="ulink">{t(drop.feature.link)} <i class="arr" aria-hidden="true"></i></span>
+              </a>
+            </div>
+          </li>
+        ) : (
+          <li><a class:list={['nav-a', { current: page === id }]} href={to(href)} aria-current={page === id ? 'page' : undefined}>{t(label)}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="hdr-end">
+      <LangSwitch lang={lang} />
+      <a class="btn btn-sm" href={to('/contacto')}>{t('Contacto', 'Contact')} <i class="arr" aria-hidden="true"></i></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mnav"><span class="when-closed">{t('Menú', 'Menu')}</span><span class="when-open">{t('Cerrar', 'Close')}</span><i class="x" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<MobileNav lang={lang} page={page} />
+<div class="scrim" data-scrim></div>
+<script>import '@/scripts/header';</script>

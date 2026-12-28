@@ -1,0 +1,27 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Crumbs from '@/components/ui/Crumbs.astro';
+import Lines from '@/components/ui/Lines.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { solutionIcons } from '@/data/icons';
+import { solutions } from '@/data/solutions';
+import { useTranslations, type Lang } from '@/i18n';
+/** El visitante elige su problema y baja directo a la solución. */
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="sh on-photo">
+  <Photo name="reto-equipo" sizes="100vw" eager data-px=".12" />
+  <div class="wrap">
+    <div class="sh-tx">
+      <Crumbs lang={lang} items={[{ label: t('Soluciones', 'Solutions') }]} />
+      <Lines as="h1" text={t('Tecnología que<br>resuelve cómo<br>trabajas hoy', 'Technology that<br>solves the way<br>you work')} />
+      <p class="lead rv d1">{t('No empezamos por un catálogo. Empezamos por tu problema.', 'We don’t start with a catalog. We start with your problem.')}</p>
+    </div>
+    <nav class="sh-pick rv d2" aria-labelledby="sh-pick-t">
+      <h2 id="sh-pick-t">{t('¿Qué te está pasando hoy?', 'What are you dealing with today?')}</h2>
+      <ul>{solutions.map((s) => <li><a href={`#${s.slug}`}><Icon name={solutionIcons[s.slug]} size={28} /><span>{t(s.problem)}</span><i class="arr" aria-hidden="true"></i></a></li>)}</ul>
+    </nav>
+  </div>
+</section>

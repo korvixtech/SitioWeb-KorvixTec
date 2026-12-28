@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import { clientLogo } from '@/lib/images';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+/** `mask`: logos blancos que se pintan con el color de su marca. */
+const clients = [
+  { name: 'Movil Bus', file: 'movilbus.png' },
+  { name: 'Las Bambas', mask: 'm-bambas' },
+  { name: 'Nident', mask: 'm-nident' },
+  { name: 'Krono', file: 'krono.png', class: 'cl-krono' },
+];
+---
+<section class="sec sec-clients">
+  <div class="wrap clients">
+    <div class="cl-head rv"><h2>{t('Nuestros clientes', 'Our clients')}</h2><p>{t('Empresas para las que hemos desarrollado software', 'Companies we have developed software for')}</p></div>
+    <ul class="cl-grid">
+      {clients.map((c, i) => <li class={`rv d${i % 3}`}>{c.file ? <Image src={clientLogo(c.file)} alt={c.name} height={168} class={c.class} /> : <span class={`cl-mask ${c.mask}`} role="img" aria-label={c.name}></span>}</li>)}
+    </ul>
+  </div>
+</section>

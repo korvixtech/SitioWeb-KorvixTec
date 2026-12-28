@@ -1,0 +1,41 @@
+---
+import Photo from '@/components/ui/Photo.astro';
+import { services } from '@/data/services';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<div class="acc" data-accordion>
+  {services.map((s, i) => (
+    <div class:list={['acc-item', { open: i === 0 }]} id={s.slug}>
+      <h3><button class="acc-h" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`panel-${s.slug}`}><span class="n" aria-hidden="true">{pad(i + 1)}</span><span class="nm">{t(s.name)}</span><i class="pm" aria-hidden="true"></i></button></h3>
+      <div class="acc-b" id={`panel-${s.slug}`} inert={i !== 0}><div><div class="acc-in">
+        <div class="tx">
+          <p class="lead">{t(s.value)}</p>
+          <ul class="ticks">{s.benefits.map((b) => <li>{t(b)}</li>)}</ul>
+          <div class="cta-row">
+            <a class="btn btn-sm" href={localizePath(`/servicios/${s.slug}`, lang)}>{t('Ver servicio', 'View service')} <i class="arr" aria-hidden="true"></i></a>
+            <a class="btn btn-sm btn-line" href={localizePath(`/contacto?servicio=${s.slug}`, lang)}>{t('Cotizar', 'Get a quote')}</a>
+          </div>
+        </div>
+        <div class="ph"><Photo name={s.image} sizes="(max-width: 1100px) 92vw, 560px" /></div>
+      </div></div></div>
+    </div>
+  ))}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-accordion]').forEach((root) => {
+    const items = [...root.querySelectorAll<HTMLElement>('.acc-item')];
+    const open = (target: HTMLElement | null) => items.forEach((item) => {
+      const active = item === target;
+      item.classList.toggle('open', active);
+      item.querySelector('.acc-h')!.setAttribute('aria-expanded', String(active));
+      item.querySelector<HTMLElement>('.acc-b')!.inert = !active;
+    });
+    items.forEach((item) => item.querySelector('.acc-h')!.addEventListener('click', () => open(item.classList.contains('open') ? null : item)));
+    const linked = items.find((item) => item.id === location.hash.slice(1));
+    if (linked) open(linked);
+  });
+</script>

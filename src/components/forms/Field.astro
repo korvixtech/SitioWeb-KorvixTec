@@ -1,0 +1,17 @@
+---
+/** Campo con etiqueta flotante y mensaje de error. El contenido del slot reemplaza al input (por ejemplo, un select). */
+interface Props {
+  name: string; label: string; error?: string; type?: 'text' | 'email' | 'tel'; required?: boolean; textarea?: boolean;
+  autocomplete?: string; inputmode?: 'tel' | 'email' | 'text'; full?: boolean; form: string; maxlength?: number;
+}
+const { name, label, error, type = 'text', required = false, textarea = false, autocomplete, inputmode, full = false, form, maxlength = 200 } = Astro.props;
+const errorId = `${form}-${name}-error`;
+const shared = { name, placeholder: ' ', required, 'aria-describedby': error ? errorId : undefined };
+---
+<label class:list={['fld', { full }]}>
+  {Astro.slots.has('default') ? <slot />
+    : textarea ? <textarea {...shared} maxlength="2000"></textarea>
+    : <input {...shared} type={type} autocomplete={autocomplete as 'on'} inputmode={inputmode} maxlength={maxlength} />}
+  <span class="fl">{label}{required && ' *'}</span>
+  {error && <span class="msg" id={errorId}>{error}</span>}
+</label>

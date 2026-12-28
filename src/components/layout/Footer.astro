@@ -1,0 +1,53 @@
+---
+import Logo from '@/components/ui/Logo.astro';
+import SocialLinks from '@/components/ui/SocialLinks.astro';
+import LangSwitch from './LangSwitch.astro';
+import { navigation } from '@/config/navigation';
+import { site, whatsappUrl } from '@/config/site';
+import { services } from '@/data/services';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const to = (href: string) => localizePath(href, lang);
+const featured = ['desarrollo-web', 'ecommerce', 'software-a-medida', 'tarjetas-virtuales', 'ia-automatizacion', 'helpdesk'];
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-g">
+      <div class="ftr-brand">
+        <a class="logo" href={to('/')} aria-label={site.name}><Logo /></a>
+        <p class="about">{t('Consultoría y desarrollo de software en Trujillo, Perú. Webs, sistemas a medida y tarjetas virtuales con soporte continuo.', 'Software consulting and development in Trujillo, Peru. Websites, custom systems and virtual cards with ongoing support.')}</p>
+        <SocialLinks />
+      </div>
+      <div>
+        <h2 class="ftr-t">{t('Navegación', 'Navigation')}</h2>
+        <ul>
+          {navigation.map(({ label, href }) => <li><a href={to(href)}>{t(label)}</a></li>)}
+          <li><a class="ftr-hl" href={to('/cotizador')}>{t('Cotizador inteligente', 'Smart quote')}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ftr-t">{t('Servicios', 'Services')}</h2>
+        <ul>{featured.map((slug) => services.find((s) => s.slug === slug)!).map((s) => <li><a href={to(`/servicios/${s.slug}`)}>{t(s.name)}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2 class="ftr-t">{t('Contacto', 'Contact')}</h2>
+        <ul class="ftr-contact">
+          <li><a href={whatsappUrl(t('Hola, quiero más información.', 'Hi, I would like more information.'))} target="_blank" rel="noopener">{site.phone}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><span>{site.city}</span></li>
+          <li><span>{t('Lun–Vie 9:00–18:00', 'Mon–Fri 9am–6pm')}</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr-bot">
+      <span>© {new Date().getFullYear()} {site.name} · {t('Todos los derechos reservados', 'All rights reserved')}</span>
+      <div class="ftr-legal">
+        <a href={to('/terminos')}>{t('Términos y condiciones', 'Terms and conditions')}</a>
+        <a href={to('/privacidad')}>{t('Política de privacidad', 'Privacy policy')}</a>
+        <LangSwitch lang={lang} />
+      </div>
+    </div>
+  </div>
+</footer>

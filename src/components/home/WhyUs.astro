@@ -1,0 +1,26 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Lines from '@/components/ui/Lines.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { reasons } from '@/data/company';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="sec">
+  <div class="wrap why">
+    <div class="why-media rv">
+      <div class="shape"><Photo name="equipo-plan" alt={t('Dos especialistas revisando un proyecto en una laptop', 'Two specialists reviewing a project on a laptop')} sizes="(max-width: 1100px) 90vw, 520px" /></div>
+      <div class="float-card dark"><b>48 h</b>{t('para tu propuesta', 'for your proposal')}</div>
+    </div>
+    <div class="why-tx">
+      <span class="label">{t('Por qué elegirnos', 'Why choose us')}</span>
+      <Lines text={t('Tecnología que habla<br>el idioma de tu negocio', 'Technology that speaks<br>your business language')} />
+      <div class="why-list">
+        {reasons.map(({ icon, title, text }, i) => <div class={`why-item rv d${i % 3}`}><span class="icon-tile"><Icon name={icon} /></span><div><h3>{t(title)}</h3><p>{t(text)}</p></div></div>)}
+      </div>
+      <div class="row-btns" style="margin-top:34px"><a class="btn" href={localizePath('/contacto?tipo=diagnostico', lang)}>{t('Agenda un diagnóstico gratuito', 'Book a free assessment')} <i class="arr" aria-hidden="true"></i></a></div>
+    </div>
+  </div>
+</section>

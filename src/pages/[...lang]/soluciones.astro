@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BeforeAfter from '@/components/solutions/BeforeAfter.astro';
+import Industries from '@/components/solutions/Industries.astro';
+import SolutionsHero from '@/components/solutions/SolutionsHero.astro';
+import SolutionStack from '@/components/solutions/SolutionStack.astro';
+import CtaBanner from '@/components/ui/CtaBanner.astro';
+import { langPaths, useTranslations, type Lang } from '@/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+<BaseLayout lang={lang} page="solutions" header="over" title={t('Soluciones para empresas | KorvixTec', 'Business solutions | KorvixTec')} description={t('Transformación digital, automatización, integraciones y plataformas para empresas del Perú.', 'Digital transformation, automation, integrations and platforms for companies in Peru.')}>
+  <SolutionsHero lang={lang} />
+  <SolutionStack lang={lang} />
+  <BeforeAfter lang={lang} />
+  <Industries lang={lang} />
+  <CtaBanner lang={lang} image="p-calidad" icon="calendar-check" focus="35% 50%" before={t('Encontremos tu', 'Let’s find your')} highlight={t('primera victoria rápida.', 'first quick win.')} text={t('Un diagnóstico de 30 minutos, sin costo, para saber qué proceso conviene mejorar primero.', 'A free 30-minute assessment to learn which process to improve first.')} button={t('Agendar diagnóstico', 'Book an assessment')} href="/contacto?tipo=diagnostico" />
+</BaseLayout>

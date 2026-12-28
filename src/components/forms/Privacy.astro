@@ -1,0 +1,7 @@
+---
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<label class="check full"><input type="checkbox" name="privacy" value="si" required /><span>{t('Acepto la', 'I accept the')} <a href={localizePath('/privacidad', lang)} target="_blank">{t('política de privacidad', 'privacy policy')}</a> {t('y que me contacten sobre mi solicitud.', 'and agree to be contacted about my request.')} *</span></label>

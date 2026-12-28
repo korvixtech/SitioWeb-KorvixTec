@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CaseList from '@/components/cases/CaseList.astro';
+import Carousel from '@/components/ui/Carousel.astro';
+import Crumbs from '@/components/ui/Crumbs.astro';
+import CtaBanner from '@/components/ui/CtaBanner.astro';
+import Lines from '@/components/ui/Lines.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { cases } from '@/data/cases';
+import { langPaths, localizePath, useTranslations, type Lang } from '@/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+const featured = cases.slice(0, 3);
+---
+<BaseLayout lang={lang} page="cases" header="solid" title={t('Casos de éxito | KorvixTec', 'Case studies | KorvixTec')} description={t('Proyectos de software, web, tiendas virtuales e IA: el reto, la solución y los resultados.', 'Software, web, online store and AI projects: the challenge, the solution and the results.')}>
+  <section class="cs-hero"><div class="wrap g12">
+    <div class="tx"><Crumbs lang={lang} items={[{ label: t('Casos de éxito', 'Case studies') }]} /><Lines as="h1" text={t('Ideas que se volvieron<br>productos <span class="em">digitales</span>', 'Ideas that became<br>digital <span class="em">products</span>')} /></div>
+    <div class="side"><p class="lead rv">{t('Qué problema había, qué construimos y qué cambió.', 'What the problem was, what we built and what changed.')}</p><span class="demo-note rv d1">{t('Casos demostrativos · clientes y cifras ficticias', 'Illustrative cases · fictitious clients and figures')}</span></div>
+  </div></section>
+  <section class="cs-show"><div class="wrap">
+    <Carousel lang={lang} label={t('Casos destacados', 'Featured cases')} total={featured.length}>
+      {featured.map((c, i) => (
+        <article class="cs-slide">
+          <Photo name={c.image} sizes="92vw" eager={i === 0} />
+          <div class="in">
+            <div><div class="meta-row"><span>{c.client}</span><span>{t(c.sector)}</span></div><h2>{t(c.title)}</h2><a class="btn" href={localizePath(`/casos/${c.slug}`, lang)}>{t('Ver caso completo', 'View full case')} <i class="arr" aria-hidden="true"></i></a></div>
+            <div class="res">{c.results.map((r) => <div><b>{r.value}</b><span>{t(r.label)}</span></div>)}</div>
+          </div>
+        </article>
+      ))}
+    </Carousel>
+  </div></section>
+  <CaseList lang={lang} />
+  <CtaBanner lang={lang} image="p-celebra" icon="trend-up" flip before={t('¿Tu empresa puede ser', 'Could your company be')} highlight={t('el próximo caso?', 'the next case?')} text={t('Cuéntanos tu reto y diseñamos la solución contigo.', 'Tell us your challenge and we’ll design the solution with you.')} />
+</BaseLayout>

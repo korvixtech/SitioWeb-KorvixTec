@@ -1,0 +1,25 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Lines from '@/components/ui/Lines.astro';
+import { methodology } from '@/data/company';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<section class="sec night"><div class="wrap">
+  <div class="sec-head-row"><div><span class="label">{t('Nuestra metodología', 'Our methodology')}</span><Lines text={t('Ágil, visible<br>y sin sorpresas', 'Agile, visible<br>and with no surprises')} /></div>
+    <p class="lead rv" style="max-width:38ch">{t('Demos semanales y un solo punto de contacto de principio a fin.', 'Weekly demos and a single point of contact from start to finish.')}</p></div>
+  <div class="timeline" data-timeline>{methodology.map((s, i) => <div class={`rv d${i % 4}`}><Icon name={s.icon} size={40} /><h3>{t(s.title)}</h3><p>{t(s.text)}</p><p class="get"><span>{t('Recibes', 'You get')}</span>{t(s.get)}</p></div>)}</div>
+</div></section>
+<script>
+  const line = document.querySelector<HTMLElement>('[data-timeline]');
+  if (line) {
+    const paint = () => {
+      const { top, height } = line.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, (innerHeight * 0.8 - top) / (height + innerHeight * 0.3)));
+      line.style.setProperty('--tp', String(progress));
+    };
+    addEventListener('scroll', paint, { passive: true });
+    paint();
+  }
+</script>

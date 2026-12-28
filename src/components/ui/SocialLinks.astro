@@ -1,0 +1,19 @@
+---
+import { brandIcons } from '@/data/brandIcons';
+import { site, socials } from '@/config/site';
+/** Logotipos oficiales de cada red en un solo color. Pensado para fondos oscuros. */
+---
+<ul class="social">
+  {socials.map(({ icon, label, url }) => (
+    <li>
+      <a href={url} target="_blank" rel="noopener" aria-label={`${site.name} · ${label}`}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={brandIcons[icon]} /></svg>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .social { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .social a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; color: #fff; background: rgba(255, 255, 255, 0.1); transition: background 0.3s, color 0.3s; }
+  .social a:hover, .social a:focus-visible { background: #fff; color: var(--purple); }
+</style>

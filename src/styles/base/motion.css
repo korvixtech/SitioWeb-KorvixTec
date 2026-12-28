@@ -1,0 +1,154 @@
+/* ---------- Reveal / motion ---------- */
+.js .rv {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 1.1s var(--ease),
+    transform 1.2s var(--ease);
+}
+.js .rv.in {
+  opacity: 1;
+  transform: none;
+}
+.d1 {
+  transition-delay: 0.08s !important;
+}
+.d2 {
+  transition-delay: 0.16s !important;
+}
+.d3 {
+  transition-delay: 0.24s !important;
+}
+.d4 {
+  transition-delay: 0.32s !important;
+}
+.lines .ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.lines .ln > span {
+  display: block;
+  transition: transform 1.15s var(--ease);
+}
+.js .lines:not(.in) .ln > span {
+  transform: translateY(110%);
+}
+.lines.in .ln:nth-child(2) > span {
+  transition-delay: 0.07s;
+}
+.lines.in .ln:nth-child(3) > span {
+  transition-delay: 0.14s;
+}
+.lines.in .ln:nth-child(4) > span {
+  transition-delay: 0.21s;
+}
+.mask {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+}
+.mask > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.18);
+  transition: transform 1.6s var(--ease);
+}
+.js .mask::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg-mask, #fff);
+  transform-origin: top;
+  transition: transform 1.25s var(--ease-io);
+  z-index: 1;
+}
+.bone .mask {
+  --bg-mask: var(--bone);
+}
+.cream .mask {
+  --bg-mask: var(--cream);
+}
+.night .mask {
+  --bg-mask: var(--purple);
+}
+.js .mask.in::after {
+  transform: scaleY(0);
+}
+.mask.in > img {
+  transform: scale(1.001);
+}
+.px {
+  will-change: transform;
+}
+/* Zoom continuo. Usa `scale` para sumarse al `transform` ligado al scroll (--z). */
+@keyframes zoom-idle {
+  to {
+    scale: 1.14;
+  }
+}
+.pt {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+  background: var(--purple);
+  transform: translateY(100%);
+}
+.pt.go {
+  animation: ptin 0.5s var(--ease-io) forwards;
+}
+.pt.leave {
+  transform: none;
+  animation: ptout 0.75s 0.05s var(--ease-io) forwards;
+}
+@keyframes ptin {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ptout {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .rv,
+  .b-sub,
+  .b-cta,
+  .qform {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .lines .ln > span,
+  .b-title .ln > span {
+    transform: none !important;
+  }
+  .mask::after {
+    transform: scaleY(0);
+  }
+  .mask > img {
+    transform: none !important;
+  }
+  .pt {
+    display: none;
+  }
+}

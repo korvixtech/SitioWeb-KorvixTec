@@ -1,0 +1,51 @@
+/* Banner: encuadre por slide (escritorio / móvil) y video */
+.slide-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 50%);
+}
+@media (max-width: 900px) {
+  .slide-video {
+    object-position: var(--mpos, 50% 50%);
+  }
+}
+
+@media (max-width: 1000px) {
+  .sector-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .sector-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.reto {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.reto h2 {
+  font-size: var(--t-h2);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.08;
+}
+.reto h2 b {
+  font-weight: 700;
+  color: var(--purple);
+}
+@media (max-width: 900px) {
+  .reto {
+    grid-template-columns: 1fr;
+  }
+}
+.cl-grid img.cl-krono {
+  mix-blend-mode: multiply;
+  filter: brightness(1.12) contrast(1.25);
+}

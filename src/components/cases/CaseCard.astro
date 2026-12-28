@@ -1,0 +1,14 @@
+---
+import Photo from '@/components/ui/Photo.astro';
+import type { CaseStudy } from '@/data/types';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang; item: CaseStudy }
+const { lang, item } = Astro.props;
+const t = useTranslations(lang);
+const [main] = item.results;
+---
+<a class="cs-card rv" href={localizePath(`/casos/${item.slug}`, lang)} data-category={item.category}>
+  <div class="ph"><Photo name={item.image} sizes="(max-width: 760px) 92vw, 640px" /><div class="fig"><b>{main.value}</b>{t(main.label)}</div></div>
+  <div><div class="meta-row"><span>{item.client}</span><span>{t(item.sector)}</span></div><h3>{t(item.title)}</h3></div>
+  <span class="ulink">{t('Ver caso', 'View case')} <i class="arr" aria-hidden="true"></i></span>
+</a>

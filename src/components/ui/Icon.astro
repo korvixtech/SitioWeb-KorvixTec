@@ -1,0 +1,10 @@
+---
+/** Ícono a dos tonos (Phosphor, licencia MIT). El trazo usa `currentColor` y el relleno `--icon-tone`. */
+interface Props { name: string; size?: number }
+const { name, size = 32 } = Astro.props;
+const files = import.meta.glob<string>('/src/icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const source = files[`/src/icons/${name}.svg`];
+if (!source) throw new Error(`No existe el ícono "${name}" en src/icons`);
+const shapes = source.replace(/^[\s\S]*?<svg[^>]*>/, '').replace('</svg>', '');
+---
+<svg class="icon" viewBox="0 0 256 256" width={size} height={size} fill="currentColor" aria-hidden="true" set:html={shapes} />

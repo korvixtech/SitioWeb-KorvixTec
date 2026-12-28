@@ -1,0 +1,15 @@
+---
+import type { Question } from '@/data/types';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { items: Question[]; lang: Lang }
+const { items, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<div class="faq">
+  {items.map(({ q, a }, i) => (
+    <details name="faq" open={i === 0}>
+      <summary><span>{t(q)}</span><span class="faq-btn" aria-hidden="true"><i class="pm"></i></span></summary>
+      <p class="ans">{t(a)}</p>
+    </details>
+  ))}
+</div>

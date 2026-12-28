@@ -1,0 +1,44 @@
+/* ============================================================
+   VALORES — tarjetas con entrada y salida
+   ============================================================ */
+.stats-note {
+  margin-top: 18px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.hm-stats {
+  padding: 0 0 clamp(60px, 7vw, 110px);
+}
+.stats4.big b {
+  font-size: clamp(3rem, 6vw, 5.6rem);
+  background: linear-gradient(120deg, var(--purple) 30%, var(--coral));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (max-width: 520px) {
+  .stats4 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stats4 > div {
+    padding-right: 10px;
+  }
+  .stats4 > div + div {
+    padding-left: 12px;
+  }
+  .stats4 > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .stats4 > div:nth-child(n + 3) {
+    margin-top: 26px;
+  }
+}
+.stats4 b span {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  color: inherit;
+  max-width: none;
+}

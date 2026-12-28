@@ -1,0 +1,67 @@
+---
+import Lines from '@/components/ui/Lines.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Photo from '@/components/ui/Photo.astro';
+import DashboardMock from './DashboardMock.astro';
+import { serviceIcons } from '@/data/icons';
+import { services } from '@/data/services';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const featured = ['desarrollo-web', 'software-a-medida', 'tarjetas-virtuales'].map((slug) => services.find((s) => s.slug === slug)!);
+const others = services.filter((s) => !featured.includes(s) && s.slug !== 'sistemas-empresariales');
+---
+<section class="sec bone" id="servicios">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div><span class="label">{t('Servicios', 'Services')}</span><Lines text={t('Todo lo que tu empresa<br>necesita para digitalizarse', 'Everything your company<br>needs to go digital')} /></div>
+      <a class="ulink rv" href={localizePath('/servicios', lang)}>{t('Ver todos los servicios', 'All services')} <i class="arr" aria-hidden="true"></i></a>
+    </div>
+    {featured.map((service, i) => (
+      <article class:list={['sf', { r: i % 2 === 1 }]}>
+        {service.slug === 'desarrollo-web' && (
+          <div class="sf-media c-web rv" aria-hidden="true">
+            <div class="shape"><Photo name="dev-mujer" sizes="(max-width: 1100px) 66vw, 500px" /></div>
+            <div class="browser"><div class="bar"><i></i><i></i><i></i><span>tuempresa.pe</span></div><div class="view"><Photo name="p-ideas" sizes="(max-width: 1100px) 60vw, 480px" /></div></div>
+            <div class="float-card"><b>{t('4 páginas', '4 pages')}</b>{t('con panel para editar', 'with an editing panel')}</div>
+          </div>
+        )}
+        {service.slug === 'software-a-medida' && (
+          <div class="sf-media c-sys rv" aria-hidden="true">
+            <div class="shape"><Photo name="tienda-pedidos" sizes="(max-width: 1100px) 70vw, 520px" /></div>
+            <div class="browser"><div class="bar"><i></i><i></i><i></i><span>sistema.tuempresa.pe</span></div><div class="view"><DashboardMock lang={lang} /></div></div>
+            <div class="float-card"><b>{t('Ventas y stock', 'Sales and stock')}</b>{t('en un solo panel', 'in one dashboard')}</div>
+          </div>
+        )}
+        {service.slug === 'tarjetas-virtuales' && (
+          <div class="sf-media c-app rv" aria-hidden="true">
+            <div class="shape"><Photo name="c-salud" sizes="(max-width: 1100px) 62vw, 470px" /></div>
+            <div class="device"><div class="scr"><span class="notch"></span><div class="app">
+              <div class="top"><span>9:41</span><span>LTE</span></div>
+              <div class="vc"><b>Dra. Andrea Ríos</b><span>{t('Odontología · Trujillo', 'Dentistry · Trujillo')}</span></div>
+              <div class="vc-btn">{t('Guardar contacto', 'Save contact')}</div>
+              <div class="row">WhatsApp<i>→</i></div><div class="row">{t('Reservar cita', 'Book a visit')}<i>→</i></div><div class="row">Instagram<i>→</i></div>
+            </div></div></div>
+            <div class="float-card dark"><b>{t('Enlace + QR', 'Link + QR')}</b>{t('sin instalar nada', 'nothing to install')}</div>
+          </div>
+        )}
+        <div class="sf-tx rv">
+          <h3>{t(service.name)}</h3><p>{t(service.short)}</p>
+          <ul class="ticks">{service.benefits.slice(0, 3).map((b) => <li>{t(b)}</li>)}</ul>
+          <a class="ulink" href={localizePath(`/servicios/${service.slug}`, lang)}>{t('Conocer el servicio', 'Explore the service')} <i class="arr" aria-hidden="true"></i></a>
+        </div>
+      </article>
+    ))}
+    <div class="svc-more">
+      {others.map((s) => (
+        <a class="sm rv" href={localizePath(`/servicios/${s.slug}`, lang)}>
+          <span class="icon-tile"><Icon name={serviceIcons[s.slug]} /></span>
+          <h3>{t(s.name)}</h3>
+          <p>{t(s.short)}</p>
+          <i class="arr" aria-hidden="true"></i>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

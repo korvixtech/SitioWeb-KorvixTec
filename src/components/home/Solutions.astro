@@ -1,0 +1,46 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Lines from '@/components/ui/Lines.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { solutionIcons } from '@/data/icons';
+import { solutions } from '@/data/solutions';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+/** Tres soluciones destacadas en zigzag (foto y ficha alternadas) y el resto como accesos directos. */
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const featured = solutions.flatMap((s) => (s.highlight ? [{ ...s, highlight: s.highlight }] : []));
+const others = solutions.filter((s) => !s.highlight);
+---
+<section class="sec bone" id="soluciones">
+  <div class="wrap">
+    <header class="zz-head">
+      <span class="label">{t('Soluciones', 'Solutions')}</span>
+      <Lines text={t('Respuestas a problemas<br>reales, no catálogos', 'Answers to real problems,<br>not catalogs')} />
+    </header>
+    <div class="zz">
+      {featured.map((s, i) => (
+        <article class="zz-row">
+          <div class="zz-ph">
+            <div class="zz-img" data-zoom><Photo name={s.highlight.image} sizes="(max-width: 860px) 92vw, 620px" /></div>
+            <span class="zz-chip rv d1"><Icon name={solutionIcons[s.slug]} size={24} />{t(s.highlight.tag)}</span>
+            <span class="zz-fact rv d3"><b>{t(s.highlight.fact)}</b>{t(s.highlight.note)}</span>
+          </div>
+          <div class="zz-card rv">
+            <span class="zz-n" aria-hidden="true">0{i + 1}</span>
+            <span class="icon-tile"><Icon name={solutionIcons[s.slug]} size={34} /></span>
+            <h3><a href={localizePath(`/soluciones#${s.slug}`, lang)}>{t(s.name)}</a></h3>
+            <p>{t(s.short)}</p>
+            <ul>{s.highlight.modules.map((m) => <li>{t(m)}</li>)}</ul>
+            <span class="ulink" aria-hidden="true">{t('Ver solución', 'See solution')} <i class="arr"></i></span>
+          </div>
+        </article>
+      ))}
+    </div>
+    <ul class="zz-more">
+      {others.map((s, i) => (
+        <li class={`rv d${i}`}><a href={localizePath(`/soluciones#${s.slug}`, lang)}><Icon name={solutionIcons[s.slug]} size={30} /><span>{t(s.name)}</span><i class="arr" aria-hidden="true"></i></a></li>
+      ))}
+    </ul>
+  </div>
+</section>

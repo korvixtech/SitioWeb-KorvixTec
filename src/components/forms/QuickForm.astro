@@ -1,0 +1,26 @@
+---
+import Field from './Field.astro';
+import FormShell from './FormShell.astro';
+import { services } from '@/data/services';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<aside class="qform" data-form-box>
+  <h2>{t('Cotiza tu proyecto con nosotros', 'Get a quote for your project')}</h2>
+  <p>{t('Un especialista te llamará en menos de 24 horas hábiles.', 'A specialist will call you within 24 business hours.')}</p>
+  <FormShell name="asesoria" lang={lang}>
+    <Field form="asesoria" name="name" label={t('Nombre y apellido', 'Full name')} error={t('Cuéntanos tu nombre', 'Tell us your name')} autocomplete="name" required />
+    <Field form="asesoria" name="phone" type="tel" label={t('Nro de teléfono', 'Phone number')} error={t('Ingresa un teléfono de al menos 9 dígitos', 'Enter a phone number with at least 9 digits')} autocomplete="tel" inputmode="tel" required />
+    <Field form="asesoria" name="service" label={t('Me interesa', 'I’m interested in')}>
+      <select name="service">{services.map((s) => <option>{t(s.name)}</option>)}<option>{t('Aún no lo sé', 'Not sure yet')}</option></select>
+    </Field>
+    <button class="btn" type="submit">{t('Solicitar asesoría', 'Request advice')} <i class="arr" aria-hidden="true"></i></button>
+    <small>{t('Sin costo ni compromiso.', 'No cost, no commitment.')}</small>
+  </FormShell>
+  <div class="ok" role="status" tabindex="-1" data-form-ok>
+    <h3>{t('¡Gracias! Te llamaremos pronto.', 'Thank you! We’ll call you soon.')}</h3>
+    <p class="muted">{t('Mientras tanto, puedes escribirnos por WhatsApp.', 'Meanwhile, you can write to us on WhatsApp.')}</p>
+  </div>
+</aside>

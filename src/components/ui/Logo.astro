@@ -1,0 +1,12 @@
+---
+import { logoPaths } from '@/data/logoPaths';
+/** Logotipo KorvixTec con los colores del sitio: hereda el color del texto y usa coral de acento. */
+interface Props { mark?: boolean }
+const { mark = false } = Astro.props;
+---
+<svg class="logo-svg" viewBox={mark ? logoPaths.markViewBox : logoPaths.viewBox} aria-hidden="true">
+  <path class="k-left" fill="currentColor" d={logoPaths.facetLeft} />
+  <path class="k-top" fill="var(--coral)" d={logoPaths.facetTop} />
+  <path class="k-leg" fill="currentColor" d={logoPaths.leg} />
+  {!mark && <><path fill="currentColor" d={logoPaths.orvix} /><path fill="currentColor" d={logoPaths.tech} /><path fill="var(--coral)" d={logoPaths.dot} /></>}
+</svg>

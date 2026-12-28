@@ -1,0 +1,22 @@
+---
+import Lines from '@/components/ui/Lines.astro';
+import { pledges } from '@/data/company';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<section class="sec bone"><div class="wrap pl">
+  <div class="pl-head">
+    <span class="label">{t('Nuestro trato', 'Our deal')}</span>
+    <Lines text={t('Lo que sí<br>y lo que nunca', 'What we do<br>and never do')} />
+    <p class="lead rv">{t('Contratar software no debería dar miedo. Esto es lo que puedes esperar de nosotros.', 'Hiring software shouldn’t be scary. This is what you can expect from us.')}</p>
+  </div>
+  <ul class="pl-list">
+    {pledges.map((p, i) => (
+      <li class={`rv d${i}`}>
+        <p class="yes"><i aria-hidden="true"></i><span><span class="sr-only">{t('Sí: ', 'Yes: ')}</span>{t(p.yes)}</span></p>
+        <p class="no"><i aria-hidden="true"></i><span><span class="sr-only">{t('Nunca: ', 'Never: ')}</span>{t(p.no)}</span></p>
+      </li>
+    ))}
+  </ul>
+</div></section>

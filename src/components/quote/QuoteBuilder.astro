@@ -1,0 +1,77 @@
+---
+import ContactFields from '@/components/forms/ContactFields.astro';
+import Field from '@/components/forms/Field.astro';
+import FormShell from '@/components/forms/FormShell.astro';
+import Privacy from '@/components/forms/Privacy.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { extras } from '@/data/extras';
+import { formatPrice, plans } from '@/data/plans';
+import type { PlanId } from '@/data/types';
+import { useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const steps = [t('Qué crear', 'Build'), t('Extras', 'Add-ons'), t('Tus datos', 'Your details')];
+const photos: Record<PlanId, string> = { landing: 'p-wireframe', web: 'p-coworkers', tienda: 'tienda-pedidos', tarjeta: 's-app-prod', crm: 'p-sonrisa-laptop', sistema: 'p-medicos', app: 'p-iconos' };
+const groups = [
+  { title: t('Recomendado para tu proyecto', 'Recommended for your project'), items: extras.filter((e) => e.plans !== 'all') },
+  { title: t('Para cualquier proyecto', 'For any project'), items: extras.filter((e) => e.plans === 'all') },
+];
+---
+<div class="wrap qt" id="cotizar" data-quote data-lang={lang}>
+  <div class="wz">
+    <ol class="wz-nav" aria-label={t('Pasos del cotizador', 'Quote steps')}>
+      {steps.map((s, i) => <li class:list={{ on: i === 0 }}><button type="button" data-go={i + 1} disabled={i > 0}><b data-n={`0${i + 1}`}>0{i + 1}</b><span>{s}</span></button></li>)}
+    </ol>
+    <div class="wz-bar" aria-hidden="true"><i data-bar></i></div>
+    <section class="wz-step" data-step="1" aria-labelledby="step-1">
+      <header class="wz-h"><span aria-hidden="true">01</span><div><h2 id="step-1" tabindex="-1">{t('¿Qué quieres crear?', 'What do you want to build?')}</h2><p>{t('Elige una opción. Luego podrás sumarle funciones.', 'Pick one option. Then you can add features.')}</p></div></header>
+      <div class="prods" role="radiogroup" aria-labelledby="step-1">
+        {plans.map((p) => (
+          <label class="prod"><input type="radio" name="plan" value={p.id} />
+            <span class="ph"><Photo name={photos[p.id]} sizes="(max-width: 760px) 92vw, 280px" /></span>
+            <span class="tx"><b>{t(p.name)}</b><span class="d">{t(p.summary)}</span><span class="pr">{p.price === null ? t('A cotizar', 'To be quoted') : <>{p.from && <small>{t('desde', 'from')}</small>}{formatPrice(p.price)}</>}</span></span>
+            <span class="tick" aria-hidden="true"></span></label>
+        ))}
+      </div>
+    </section>
+    <section class="wz-step" data-step="2" aria-labelledby="step-2" hidden>
+      <header class="wz-h"><span aria-hidden="true">02</span><div><h2 id="step-2" tabindex="-1">{t('Suma las funciones que necesitas', 'Add the features you need')}</h2><p>{t('Todas son opcionales.', 'All of them are optional.')}</p></div></header>
+      {plans.map((p) => <div class="qt-inc" data-includes={p.id} hidden><h3>{t(`Tu plan ${t(p.name)} ya incluye`, `Your ${t(p.name)} plan already includes`)}</h3><ul class="ticks">{p.includes.map((x) => <li>{t(x)}</li>)}</ul></div>)}
+      {groups.map((g) => (
+        <div class="qt-cat" data-group><header><h3>{g.title}</h3></header><div class="qt-items">
+          {g.items.map((x) => (
+            <div class="qi" data-extra={x.id} data-max={x.max ?? 1}>
+              <input type="checkbox" id={`x-${x.id}`} />
+              <label for={`x-${x.id}`}><b>{t(x.name)}</b><span class="d">{t(x.desc)}</span></label>
+              <span class="pr">+ {formatPrice(x.price)}{x.unit && <small>/ {t(x.unit)}</small>}</span>
+              {x.max && <span class="qty" hidden>{t('Cantidad', 'Quantity')}<span class="stepper"><button type="button" data-add="-1" aria-label={`${t('Disminuir', 'Decrease')}: ${t(x.name)}`}>−</button><output>1</output><button type="button" data-add="1" aria-label={`${t('Aumentar', 'Increase')}: ${t(x.name)}`}>+</button></span></span>}
+            </div>
+          ))}
+        </div></div>
+      ))}
+    </section>
+    <section class="wz-step" data-step="3" aria-labelledby="step-3" hidden>
+      <header class="wz-h"><span aria-hidden="true">03</span><div><h2 id="step-3" tabindex="-1">{t('Tus datos', 'Your details')}</h2><p>{t('Te enviaremos una propuesta formal en menos de 48 horas hábiles.', 'We’ll send you a formal proposal within 48 business hours.')}</p></div></header>
+      <FormShell name="cotizacion" lang={lang}>
+        <input type="hidden" name="quote" data-quote-field />
+        <div class="fgrid"><ContactFields lang={lang} form="cotizacion" /><Field form="cotizacion" name="details" label={t('Cuéntanos sobre tu negocio (opcional)', 'Tell us about your business (optional)')} textarea full /><Privacy lang={lang} /></div>
+        <button class="btn wz-send" type="submit">{t('Enviar solicitud', 'Send request')} <i class="arr" aria-hidden="true"></i></button>
+      </FormShell>
+    </section>
+    <p class="qt-err" role="alert" data-error>{t('Elige primero qué quieres crear.', 'First choose what you want to build.')}</p>
+    <div class="wz-foot"><button class="btn btn-line" type="button" data-back hidden>{t('Atrás', 'Back')}</button><button class="btn" id="next" type="button" data-next>{t('Siguiente', 'Next')} <i class="arr" aria-hidden="true"></i></button></div>
+  </div>
+  <aside class="qt-sum" id="resumen" data-summary>
+    <div class="qt-body">
+      <h2 class="qt-h"><b>{t('Tu cotización', 'Your quote')}</b></h2>
+      <ul class="qt-lines" data-lines><li class="empty">{t('Elige un plan para empezar.', 'Choose a plan to start.')}</li></ul>
+      <div class="qt-tot"><div class="total"><span>{t('Total estimado', 'Estimated total')}</span><b data-total aria-live="polite">S/ 0</b></div></div>
+      <p class="qt-note">{t('Precios referenciales en soles (S/). El presupuesto final depende del alcance de cada proyecto.', 'Reference prices in soles (S/). The final budget depends on the scope of each project.')}</p>
+      <div class="qt-acts"><a class="btn btn-line" data-whatsapp target="_blank" rel="noopener" hidden>{t('Cotizar por WhatsApp', 'Quote via WhatsApp')}</a><button class="qt-reset" type="button" data-reset>{t('Reiniciar cotización', 'Reset quote')}</button></div>
+    </div>
+    <div class="qt-ok" role="status" tabindex="-1" data-sent><div class="ic" aria-hidden="true"></div><h2>{t('¡Solicitud enviada!', 'Request sent!')}</h2><p class="qt-note">{t('Te contactaremos en menos de 48 horas hábiles con una propuesta formal.', 'We’ll contact you within 48 business hours with a formal proposal.')}</p><button class="btn btn-line" type="button" data-reset>{t('Nueva cotización', 'New quote')}</button></div>
+  </aside>
+</div>
+<div class="qt-mbar"><div><small>{t('Total estimado', 'Estimated total')}</small><b data-total-mobile>S/ 0</b></div><a class="btn btn-sm" href="#resumen">{t('Ver resumen', 'View summary')}</a></div>
+<script>import '@/scripts/quote-builder';</script>

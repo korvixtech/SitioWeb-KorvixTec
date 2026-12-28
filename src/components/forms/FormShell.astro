@@ -1,0 +1,15 @@
+---
+import { site } from '@/config/site';
+import { useTranslations, type Lang } from '@/i18n';
+/** Formulario conectado a Netlify Forms, con validación y salida por WhatsApp si el envío falla. */
+interface Props { name: string; lang: Lang; id?: string }
+const { name, lang, id } = Astro.props;
+const t = useTranslations(lang);
+---
+<form id={id} name={name} method="POST" data-netlify="true" netlify-honeypot="bot-field" data-form novalidate>
+  <input type="hidden" name="form-name" value={name} />
+  <p class="hp" aria-hidden="true"><label>No llenar <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+  <slot />
+  <p class="ferr" role="alert" data-form-error data-wa={site.whatsapp} data-text={t('No pudimos enviar el formulario. Tus datos siguen aquí: inténtalo de nuevo o', 'We could not send the form. Your details are still here: try again or')} data-link={t('envíalos por WhatsApp', 'send them on WhatsApp')}></p>
+</form>
+<script>import '@/scripts/forms';</script>

@@ -1,0 +1,12 @@
+---
+import Field from './Field.astro';
+import { useTranslations, type Lang } from '@/i18n';
+/** Datos de contacto comunes a los formularios de contacto y cotización. */
+interface Props { lang: Lang; form: string }
+const { lang, form } = Astro.props;
+const t = useTranslations(lang);
+---
+<Field form={form} name="name" label={t('Nombre completo', 'Full name')} error={t('Ingresa tu nombre', 'Enter your name')} autocomplete="name" required />
+<Field form={form} name="company" label={t('Empresa (opcional)', 'Company (optional)')} autocomplete="organization" />
+<Field form={form} name="email" type="email" label={t('Correo', 'Email')} error={t('Ingresa un correo válido, como nombre@empresa.pe', 'Enter a valid email, like name@company.com')} autocomplete="email" inputmode="email" required />
+<Field form={form} name="phone" type="tel" label={t('Teléfono / WhatsApp', 'Phone / WhatsApp')} error={t('Ingresa un teléfono de al menos 9 dígitos', 'Enter a phone number with at least 9 digits')} autocomplete="tel" inputmode="tel" required />

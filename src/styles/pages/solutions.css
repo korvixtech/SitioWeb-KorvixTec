@@ -1,0 +1,278 @@
+/* ---------- Soluciones: portada con selector de problema ---------- */
+.sh {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff;
+}
+.sh > img {
+  position: absolute;
+  top: -8%;
+  left: 0;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+}
+.sh::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(23, 4, 51, 0.6), transparent 30%),
+    linear-gradient(75deg, rgba(23, 4, 51, 0.94) 10%, rgba(43, 8, 89, 0.72) 55%, rgba(43, 8, 89, 0.4));
+}
+.sh .wrap {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 80px);
+  width: 100%;
+  padding-top: calc(var(--hdr) + 40px);
+  padding-bottom: clamp(48px, 6vw, 84px);
+}
+.sh h1 {
+  margin: 20px 0 22px;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+}
+.sh .lead {
+  max-width: 40ch;
+  color: rgba(255, 255, 255, 0.88);
+}
+.sh-pick {
+  padding: clamp(22px, 2.2vw, 34px);
+  border-radius: var(--radius) var(--radius) clamp(48px, 6vw, 88px) var(--radius);
+  background: #fff;
+  color: var(--ink);
+}
+.sh-pick h2 {
+  margin-bottom: 10px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.sh-pick ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sh-pick li + li {
+  border-top: 1px solid var(--line);
+}
+.sh-pick a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  font-weight: 600;
+  line-height: 1.35;
+  transition:
+    color 0.25s,
+    padding 0.4s var(--ease);
+}
+.sh-pick a:hover {
+  padding-left: 8px;
+  color: var(--coral-d);
+}
+.sh-pick .icon {
+  color: var(--purple);
+}
+.sh-pick .arr {
+  margin-left: auto;
+}
+/* ---------- Fichas que se apilan ---------- */
+.ss-anchor {
+  display: block;
+  scroll-margin-top: calc(var(--hdr) + 16px);
+}
+.ss-card {
+  --fg: var(--ink);
+  --soft: var(--ink-2);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  margin-bottom: 28px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--fg);
+  box-shadow: 0 -8px 18px -16px rgba(23, 4, 51, 0.45);
+}
+.ss-card.c1 {
+  --fg: #fff;
+  --soft: rgba(255, 255, 255, 0.82);
+  background: var(--purple);
+}
+.ss-card.c2 {
+  background: var(--cream-2);
+}
+.ss-tx {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(26px, 3.6vw, 56px);
+}
+.ss-q {
+  margin-bottom: auto;
+  color: var(--coral-d);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.c1 .ss-q {
+  color: #ffb3c1;
+}
+.ss-card h3 {
+  margin-top: 28px;
+  font-size: clamp(1.8rem, 3vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+.ss-card h3 .icon {
+  margin-bottom: 14px;
+}
+.ss-short {
+  max-width: 40ch;
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+}
+.ss-card ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.ss-card li {
+  padding: 9px 15px;
+  border: 1px solid color-mix(in srgb, var(--fg) 24%, transparent);
+  border-radius: var(--r-s);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.ss-ph {
+  position: relative;
+  min-height: clamp(400px, 38vw, 500px);
+}
+.ss-ph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 901px) and (min-height: 680px) {
+  .ss-card {
+    position: sticky;
+    top: calc(var(--hdr) + 16px + var(--i) * 10px);
+  }
+}
+/* ---------- Antes y después ---------- */
+.ba-h,
+.ba li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1.15fr);
+  align-items: center;
+}
+.ba-h {
+  margin-bottom: 14px;
+  color: var(--ink-2);
+  font-weight: 700;
+}
+.ba-h span:last-child {
+  grid-column: 3;
+  padding-left: 28px;
+  color: var(--coral-d);
+}
+.ba ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ba .b {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.ba .arr {
+  justify-self: center;
+  color: var(--coral-d);
+}
+.ba .a {
+  padding: 26px 28px;
+  border-radius: var(--r-m);
+  background: var(--purple);
+  color: #fff;
+  font-family: var(--f-display);
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+/* ---------- Industrias ---------- */
+.in-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: clamp(36px, 5vw, 80px);
+}
+.in-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 56px) clamp(20px, 2.6vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.in-list h3 {
+  margin: 16px 0 6px;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.in-list p {
+  color: rgba(252, 234, 213, 0.76);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+@media (max-width: 1000px) {
+  .sh .wrap,
+  .in-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .ss-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ss-ph {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+}
+@media (max-width: 640px) {
+  .ba-h {
+    display: none;
+  }
+  .ba li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+  .ba .arr {
+    justify-self: start;
+    rotate: 90deg;
+  }
+  .ba .a {
+    padding: 20px 22px;
+  }
+  .in-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

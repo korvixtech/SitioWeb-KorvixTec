@@ -1,0 +1,21 @@
+---
+import Lines from '@/components/ui/Lines.astro';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+/** Mensaje de alcance: software para empresas de cualquier país. La banda crece y la imagen se aleja al hacer scroll. */
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="world">
+  <div class="wrap">
+    <div class="world-b" data-zoom>
+      <img src="/video/red-global.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="world-tx">
+        <span class="label">{t('Un mundo digital', 'A digital world')}</span>
+        <Lines text={t('Desde Trujillo,<br>software para<br>todo el mundo', 'From Trujillo,<br>software for<br>the whole world')} />
+        <p>{t('Desarrollamos software a nivel mundial. Trabajamos en remoto con empresas de cualquier país: nos reunimos por videollamada y ves entregas que funcionan cada dos semanas.', 'We develop software worldwide. We work remotely with companies in any country: we meet by video call and you see working deliveries every two weeks.')}</p>
+        <a class="btn" href={localizePath('/contacto', lang)}>{t('Cuéntanos tu proyecto', 'Tell us about your project')} <i class="arr" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</section>

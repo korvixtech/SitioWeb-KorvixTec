@@ -1,0 +1,141 @@
+.ftr {
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 0.93rem;
+}
+.ftr .btn-line {
+  color: var(--cream);
+}
+.ftr .btn-line::before {
+  background: var(--cream);
+}
+.ftr .btn-line:hover {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--cream);
+}
+.ftr-g {
+  display: grid;
+  grid-template-columns: minmax(0, 3.2fr) repeat(4, minmax(0, 2fr));
+  gap: var(--gutter);
+  padding: 54px 0 46px;
+}
+.ftr .logo {
+  font-size: 1.2rem;
+}
+.ftr .logo svg {
+  width: 28px;
+  height: 28px;
+}
+.ftr .about {
+  color: rgba(252, 234, 213, 0.66);
+  max-width: 34ch;
+  margin: 18px 0 20px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.ftr-t {
+  margin: 4px 0 16px;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(252, 234, 213, 0.48);
+  font-weight: 700;
+}
+.ftr ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 9px;
+}
+.ftr ul a,
+.ftr ul span {
+  color: rgba(252, 234, 213, 0.84);
+  transition: color 0.3s;
+}
+.ftr ul a:hover {
+  color: var(--coral);
+}
+.ftr-hl {
+  color: var(--coral) !important;
+  font-weight: 700;
+}
+.ftr-contact span {
+  color: rgba(252, 234, 213, 0.62) !important;
+}
+.ftr-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 28px;
+  flex-wrap: wrap;
+  padding: 20px 0 26px;
+  font-size: 0.8rem;
+  color: rgba(252, 234, 213, 0.55);
+  border-top: 1px solid rgba(252, 234, 213, 0.14);
+}
+.ftr-legal {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.ftr-legal a:hover {
+  color: var(--coral);
+}
+.ftr-legal .lang {
+  padding-left: 20px;
+  border-left: 1px solid rgba(252, 234, 213, 0.2);
+  color: var(--cream);
+}
+@media (max-width: 1100px) {
+  .ftr-g {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ftr-brand {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 40px;
+    align-items: start;
+  }
+  .ftr-brand .about {
+    margin: 0;
+  }
+}
+@media (max-width: 760px) {
+  .ftr-g {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 36px;
+    padding: 40px 0 34px;
+  }
+  .ftr-brand {
+    display: block;
+  }
+  .ftr-brand .about {
+    margin: 16px 0 18px;
+  }
+  .ftr-bot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ftr-legal .lang {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* Nav con 5 elementos: compactar en anchos medios */
+@media (max-width: 1320px) and (min-width: 1101px) {
+  .nav-a {
+    padding: 0 11px;
+    font-size: 0.92rem;
+  }
+  .nav-a::after {
+    left: 11px;
+    right: 11px;
+  }
+  .hdr-in {
+    gap: 20px;
+  }
+}

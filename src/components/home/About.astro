@@ -1,0 +1,22 @@
+---
+import Lines from '@/components/ui/Lines.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="sec hm-about">
+  <div class="wrap g12">
+    <div class="ha-media rv">
+      <div class="shape m1"><Photo name="latino-equipo" alt={t('Equipo de trabajo reunido frente a laptops', 'Team gathered around laptops')} sizes="(max-width: 1100px) 60vw, 480px" /></div>
+      <div class="shape m2"><Photo name="podcast" alt={t('Especialista en una grabación', 'Specialist in a recording session')} sizes="(max-width: 1100px) 40vw, 300px" /></div>
+    </div>
+    <div class="ha-tx">
+      <span class="label">{t('Quiénes somos', 'Who we are')}</span>
+      <Lines text={t('Primero tu negocio,<br>después el código', 'Your business first,<br>the code second')} />
+      <p class="lead rv">{t('Somos un equipo joven de diseñadores, desarrolladores y consultores en Trujillo. Entendemos cómo trabajas y luego construimos el software que lo hace crecer.', 'We are a young team of designers, developers and consultants in Trujillo. We understand how you work and then build the software that makes it grow.')}</p>
+      <div class="row-btns rv d1"><a class="btn" href={localizePath('/compania', lang)}>{t('Conoce la compañía', 'Meet the company')} <i class="arr" aria-hidden="true"></i></a></div>
+    </div>
+  </div>
+</section>

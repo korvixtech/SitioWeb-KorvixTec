@@ -1,0 +1,59 @@
+---
+import QuickForm from '@/components/forms/QuickForm.astro';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const slides = [
+  {
+    video: 'pantalla-tactil', pos: '50% 50%', mpos: '50% 50%',
+    kicker: t('Consultoría de software · Trujillo, Perú', 'Software consulting · Trujillo, Peru'),
+    title: t('Digitaliza tu idea:<br>tu socio en<br><span class="em">tecnología</span>', 'Bring your idea to life:<br>your technology<br><span class="em">partner</span>'),
+    text: t('Páginas web, sistemas a medida y tarjetas virtuales para empresas que quieren vender y ordenar mejor.', 'Websites, custom systems and virtual cards for companies that want to sell more and run better.'),
+  },
+  {
+    video: 'realidad-virtual', pos: '50% 50%', mpos: '55% 50%',
+    kicker: t('Web · Tienda virtual · Apps', 'Web · Online store · Apps'),
+    title: t('Productos digitales<br>que tus clientes<br><span class="em">sí usan</span>', 'Digital products<br>your customers<br><span class="em">actually use</span>'),
+    text: t('Tu catálogo en línea, con pedidos que llegan directo a tu WhatsApp.', 'Your catalog online, with orders sent straight to your WhatsApp.'),
+  },
+  {
+    video: 'ciudad-digital', pos: '50% 50%', mpos: '50% 50%',
+    kicker: t('Desarrollo de software a nivel mundial', 'Software development worldwide'),
+    title: t('Software para<br>un mundo<br><span class="em">digital</span>', 'Software for<br>a digital<br><span class="em">world</span>'),
+    text: t('Webs, sistemas a medida y automatización para empresas de cualquier país.', 'Websites, custom systems and automation for companies in any country.'),
+  },
+];
+---
+<section class="banner" data-banner aria-roledescription={t('carrusel', 'carousel')} aria-label={t('Destacados', 'Highlights')}>
+  <div class="slides">
+    {slides.map((s, i) => (
+      <div class:list={['slide', { on: i === 0 }]} style={`--pos:${s.pos};--mpos:${s.mpos}`}>
+        <video class="slide-video" data-src={`/video/${s.video}.mp4`} poster={i === 0 ? `/video/${s.video}.jpg` : undefined} data-poster={`/video/${s.video}.jpg`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      </div>
+    ))}
+  </div>
+  <div class="wrap">
+    {slides.map((s, i) => {
+      const Title = i === 0 ? 'h1' : 'p';
+      return (
+        <div class="b-copy" data-slide-copy hidden={i > 0}>
+          <span class="b-kicker">{s.kicker}</span>
+          <Title class="b-title">{s.title.split('<br>').map((line) => <><span class="ln"><span set:html={line} /></span>{' '}</>)}</Title>
+          <p class="b-sub">{s.text}</p>
+          <div class="b-cta">
+            <a class="btn" href={localizePath('/cotizador', lang)}>{t('Cotizar mi proyecto', 'Get a quote')} <i class="arr" aria-hidden="true"></i></a>
+            <a class="btn btn-line" href={localizePath('/casos', lang)}>{t('Ver casos', 'See cases')}</a>
+          </div>
+        </div>
+      );
+    })}
+    <QuickForm lang={lang} />
+  </div>
+  <div class="b-ui"><div class="wrap">
+    <span class="b-count"><b data-count-now>01</b> / 0{slides.length}</span>
+    <div class="b-bars">{slides.map((_, i) => <button type="button" class:list={{ on: i === 0 }} aria-label={`${t('Ir al destacado', 'Go to highlight')} ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}</div>
+    <button class="b-pause" type="button" data-pause aria-pressed="false" aria-label={t('Pausar el banner', 'Pause the banner')}><i aria-hidden="true"></i></button>
+  </div></div>
+</section>
+<script>import '@/scripts/banner';</script>
