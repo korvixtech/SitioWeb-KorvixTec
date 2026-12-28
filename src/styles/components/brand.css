@@ -92,6 +92,10 @@ main:focus {
   background: #25d366;
   color: #fff;
 }
+/* Deja libre la esquina para la etiqueta que Netlify añade en el plan gratis */
+.as-open {
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--badge));
+}
 .wa-float:hover,
 .as-open:hover {
   transform: translateY(-3px);

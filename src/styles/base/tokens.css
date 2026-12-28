@@ -32,6 +32,7 @@
   --hdr: 84px;
   --r-s: 12px;
   --r-m: 18px;
+  --badge: 48px;
   --r-l: 24px;
   --radius: clamp(20px, 2.4vw, 32px);
 }
