@@ -7,7 +7,7 @@ export const legal: Record<'terminos' | 'privacidad', LegalSection[]> = {
       blocks: [
         {
           type: "p",
-          text: { es: "KorvixTec es una agencia de desarrollo de software con domicilio en Trujillo, La Libertad, Perú. Puedes escribirnos a contacto@korvixtec.com para cualquier consulta relacionada con estos términos.", en: "KorvixTec is a software development agency based in Trujillo, La Libertad, Peru. You can write to contacto@korvixtec.com with any question about these terms." }
+          text: { es: "KorvixTec es una agencia de desarrollo de software con domicilio en Trujillo, La Libertad, Perú. Puedes escribirnos a korvixtech31@gmail.com para cualquier consulta relacionada con estos términos.", en: "KorvixTec is a software development agency based in Trujillo, La Libertad, Peru. You can write to korvixtech31@gmail.com with any question about these terms." }
         }
       ]
     },
@@ -102,7 +102,7 @@ export const legal: Record<'terminos' | 'privacidad', LegalSection[]> = {
       blocks: [
         {
           type: "p",
-          text: { es: "KorvixTec, con domicilio en Trujillo, La Libertad, Perú, es responsable del tratamiento de los datos que nos facilitas. Contacto: contacto@korvixtec.com.", en: "KorvixTec, based in Trujillo, La Libertad, Peru, is responsible for processing the data you provide. Contact: contacto@korvixtec.com." }
+          text: { es: "KorvixTec, con domicilio en Trujillo, La Libertad, Perú, es responsable del tratamiento de los datos que nos facilitas. Contacto: korvixtech31@gmail.com.", en: "KorvixTec, based in Trujillo, La Libertad, Peru, is responsible for processing the data you provide. Contact: korvixtech31@gmail.com." }
         }
       ]
     },
@@ -177,7 +177,7 @@ export const legal: Record<'terminos' | 'privacidad', LegalSection[]> = {
       blocks: [
         {
           type: "p",
-          text: { es: "Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO), así como revocar tu consentimiento, escribiendo a contacto@korvixtec.com con el asunto «Datos personales». Responderemos en los plazos legales.", en: "You can exercise your rights of access, rectification, cancellation and objection (ARCO), and withdraw your consent, by writing to contacto@korvixtec.com with the subject \"Personal data\". We will reply within the legal deadlines." }
+          text: { es: "Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO), así como revocar tu consentimiento, escribiendo a korvixtech31@gmail.com con el asunto «Datos personales». Responderemos en los plazos legales.", en: "You can exercise your rights of access, rectification, cancellation and objection (ARCO), and withdraw your consent, by writing to korvixtech31@gmail.com with the subject \"Personal data\". We will reply within the legal deadlines." }
         },
         {
           type: "p",
