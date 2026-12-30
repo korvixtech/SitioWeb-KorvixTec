@@ -1,3 +1,5 @@
+import { getFormSubmissionAdapter } from '@/lib/forms';
+
 /** Validación y envío de todos los formularios [data-form]. Al terminar emite `form:sent`. */
 const digits = (value: string) => value.replace(/\D/g, '').length;
 const rules: Record<string, (value: string) => boolean> = {
@@ -27,9 +29,12 @@ function check(control: Control): boolean {
 
 /** Texto legible de los campos llenados, para el envío por WhatsApp. */
 function summary(form: HTMLFormElement): string {
-  const skip = ['form-name', 'bot-field', 'privacy'];
+  const providerFields = new Set(
+    [...form.querySelectorAll<HTMLInputElement>('[data-form-provider-field]')].map((field) => field.name),
+  );
+  const skip = new Set(['privacy', ...providerFields]);
   return [...new FormData(form)]
-    .filter(([key, value]) => !skip.includes(key) && typeof value === 'string' && value.trim())
+    .filter(([key, value]) => !skip.has(key) && typeof value === 'string' && value.trim())
     .map(([key, value]) => {
       const label = form.querySelector(`[name="${key}"]`)?.closest('.fld')?.querySelector('.fl')?.textContent?.replace('*', '').trim();
       return label ? `${label}: ${value}` : String(value);
@@ -39,7 +44,7 @@ function summary(form: HTMLFormElement): string {
 document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => {
   const error = form.querySelector<HTMLElement>('[data-form-error]')!;
   const button = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
-  const controls = () => [...form.querySelectorAll<Control>('input:not([type="hidden"]):not([name="bot-field"]), textarea')];
+  const controls = () => [...form.querySelectorAll<Control>('input:not([type="hidden"]):not([data-form-provider-field]), textarea')];
 
   form.addEventListener('input', (e) => { const c = e.target as Control; if (c.getAttribute('aria-invalid') === 'true') check(c); });
   form.addEventListener('focusout', (e) => { const c = e.target as Control; if (c.matches('input, textarea') && c.type !== 'checkbox' && c.value.trim()) check(c); });
@@ -51,9 +56,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => 
     error.classList.remove('on');
     button.disabled = true;
     try {
-      const body = new URLSearchParams([...new FormData(form)] as [string, string][]);
-      const response = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
-      if (!response.ok) throw new Error(String(response.status));
+      await getFormSubmissionAdapter().submit(form);
       form.dispatchEvent(new CustomEvent('form:sent', { bubbles: true }));
     } catch {
       const link = document.createElement('a');

@@ -6,13 +6,14 @@ import { answer, type AssistantReply } from './engine';
 export interface ChatMessage { role: 'user' | 'assistant'; content: string }
 
 const API_ENABLED = import.meta.env.PUBLIC_ASSISTANT_API === 'true';
+const API_ENDPOINT = import.meta.env.PUBLIC_ASSISTANT_ENDPOINT || '/api/asistente';
 
 /** Pregunta a la función del servidor si está activa; si falla, responde con las reglas locales. */
 export async function ask(history: ChatMessage[], lang: Lang, plan: PlanId | null): Promise<AssistantReply> {
   const last = history[history.length - 1].content;
   if (!API_ENABLED) return answer(last, lang, plan);
   try {
-    const res = await fetch('/api/asistente', {
+    const res = await fetch(API_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ lang, messages: history.slice(-9) }),
