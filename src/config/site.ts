@@ -6,7 +6,7 @@ export const site = {
   url: import.meta.env.SITE,
   email: 'korvixtech31@gmail.com',
   phone: '+51 986 310 261',
-  whatsapp: '51987654321',
+  whatsapp: '51986310261',
   city: 'Trujillo, La Libertad, Perú',
 } as const;
 
