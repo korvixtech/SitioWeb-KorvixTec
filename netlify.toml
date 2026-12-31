@@ -2,6 +2,10 @@
   command = "npm run build"
   publish = "dist"
 
+# CONTACT_TO es el correo público de la empresa: aparece en la web y no debe frenar la publicación
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "CONTACT_TO"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
@@ -29,15 +33,11 @@
   query = { s = ":s" }
   to = "/servicios/:s/"
 [[redirects]]
-  from = "/caso.html"
-  query = { c = ":c" }
-  to = "/casos/:c/"
-[[redirects]]
   from = "/servicio.html"
   to = "/servicios/"
 [[redirects]]
   from = "/caso.html"
-  to = "/casos/"
+  to = "/soluciones/"
 [[redirects]]
   from = "/index.html"
   to = "/"
@@ -49,7 +49,7 @@
   to = "/soluciones/"
 [[redirects]]
   from = "/casos.html"
-  to = "/casos/"
+  to = "/soluciones/"
 [[redirects]]
   from = "/compania.html"
   to = "/compania/"
@@ -65,3 +65,13 @@
 [[redirects]]
   from = "/privacidad.html"
   to = "/privacidad/"
+
+# Casos de éxito, retirados hasta tener proyectos propios que mostrar (302: puede volver)
+[[redirects]]
+  from = "/casos/*"
+  to = "/soluciones/"
+  status = 302
+[[redirects]]
+  from = "/en/casos/*"
+  to = "/en/soluciones/"
+  status = 302

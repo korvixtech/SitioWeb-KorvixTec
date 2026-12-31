@@ -1,7 +1,7 @@
 export interface FormMarkup {
   action: string;
   attributes: Record<string, string>;
-  hiddenFields: Array<{ name: string; value: string }>;
+  hiddenFields: Array<{ name: string; value: string; attributes?: Record<string, string> }>;
   honeypotFieldName?: string;
 }
 

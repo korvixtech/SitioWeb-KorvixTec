@@ -8,8 +8,9 @@ const t = useTranslations(lang);
 const form = getFormSubmissionAdapter().getMarkup(name);
 ---
 <form id={id} name={name} method="POST" action={form.action} {...form.attributes} data-form novalidate>
-  {form.hiddenFields.map((field) => <input type="hidden" name={field.name} value={field.value} data-form-provider-field />)}
+  {form.hiddenFields.map((field) => <input type="hidden" name={field.name} value={field.value} {...field.attributes} data-form-provider-field />)}
   {form.honeypotFieldName && <p class="hp" aria-hidden="true"><label>No llenar <input name={form.honeypotFieldName} tabindex="-1" autocomplete="off" data-form-provider-field /></label></p>}
+  <input type="hidden" name="lang" value={lang} data-form-provider-field />
   <slot />
   <p class="ferr" role="alert" data-form-error data-wa={site.whatsapp} data-text={t('No pudimos enviar el formulario. Tus datos siguen aquí: inténtalo de nuevo o', 'We could not send the form. Your details are still here: try again or')} data-link={t('envíalos por WhatsApp', 'send them on WhatsApp')}></p>
 </form>
