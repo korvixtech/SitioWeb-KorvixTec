@@ -4,11 +4,15 @@ interface Props { lang: Lang; mode: 'widget' | 'quote' }
 const { lang, mode } = Astro.props;
 const t = useTranslations(lang);
 const withAi = import.meta.env.PUBLIC_ASSISTANT_API === 'true';
-const hints = [t('Quiero vender por internet', 'I want to sell online'), t('Necesito un sistema de inventario', 'I need an inventory system'), t('¿Cuánto cuesta una página web?', 'How much is a website?')];
+const hints = mode === 'quote'
+  ? [t('Quiero vender por internet', 'I want to sell online'), t('Necesito un sistema de inventario', 'I need an inventory system'), t('¿Cuánto cuesta una página web?', 'How much is a website?')]
+  : [t('¿Qué servicios ofrecen?', 'What services do you offer?'), t('¿Me conviene una app o una web?', 'Is an app or a website better?'), t('¿Cuánto cuesta una página web?', 'How much is a website?'), t('¿Cómo trabajan?', 'How do you work?')];
 ---
 <div class:list={['chat', `chat-${mode}`]} data-chat data-mode={mode} data-lang={lang}>
   <div class="chat-log" role="log" aria-live="polite" aria-label={t('Conversación', 'Conversation')} tabindex="0" data-log>
-    <p class="msg">{t('Hola. Cuéntame a qué se dedica tu negocio y qué quieres lograr. Te propongo un plan con su precio.', 'Hi. Tell me what your business does and what you want to achieve. I will suggest a plan with its price.')}</p>
+    <p class="msg">{mode === 'quote'
+      ? t('Hola. Cuéntame a qué se dedica tu negocio y qué quieres lograr. Te propongo un plan con su precio.', 'Hi. Tell me what your business does and what you want to achieve. I will suggest a plan with its price.')
+      : t('Hola. Pregúntame por servicios, precios, plazos o qué opción te conviene.', 'Hi. Ask me about services, prices, timelines or which option suits you.')}</p>
     <div class="chat-hints" data-hints>{hints.map((h) => <button type="button" data-hint>{h}</button>)}</div>
   </div>
   <form class="chat-form" data-chat-form>

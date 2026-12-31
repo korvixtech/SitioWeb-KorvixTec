@@ -1,6 +1,10 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { extras } from '../../data/extras';
+import { faqs } from '../../data/faqs';
+import { comparisons, glossary, topics } from '../../data/knowledge';
 import { formatPrice, plans } from '../../data/plans';
+import { services } from '../../data/services';
+import { solutions } from '../../data/solutions';
 
 const MAX_MESSAGES = 9;
 const MAX_CHARS = 1200;
@@ -12,7 +16,7 @@ const schema = {
   additionalProperties: false,
   required: ['reply', 'plan', 'extras'],
   properties: {
-    reply: { type: 'string', description: 'Respuesta para el cliente, en texto plano, de 1 a 3 frases.' },
+    reply: { type: 'string', description: 'Respuesta para el cliente, en texto plano, de 1 a 4 frases. Si compara opciones, lista lo bueno y lo malo de cada una en líneas cortas.' },
     plan: { type: 'string', enum: [...planIds, 'ninguno'], description: 'Plan recomendado, o "ninguno" si falta información.' },
     extras: { type: 'array', items: { type: 'string', enum: extraIds }, description: 'Funciones adicionales que el cliente pidió.' },
   },
@@ -25,11 +29,26 @@ const catalog = [
   ...extras.map((e) => `- ${e.id}: ${e.name.es}, ${formatPrice(e.price)}${e.unit ? ` por ${e.unit.es}` : ''}. Disponible en: ${e.plans === 'all' ? 'todos los planes' : e.plans.join(', ')}.`),
 ].join('\n');
 
-const system = `Eres el asistente de ventas de KorvixTec, una consultora de software en Trujillo, Perú. Ayudas a dueños de negocios a elegir un plan.
+const knowledge = [
+  'SERVICIOS:',
+  ...services.map((s) => `- ${s.name.es}: ${s.description.es} Beneficios: ${s.benefits.map((b) => b.es).join('; ')}. ${s.faq.map((f) => `${f.q.es} ${f.a.es}`).join(' ')}`),
+  'SOLUCIONES:',
+  ...solutions.map((s) => `- ${s.name.es}: ${s.short.es} ${s.points.map((p) => p.es).join('; ')}.`),
+  'PREGUNTAS FRECUENTES:',
+  ...faqs.map((f) => `- ${f.q.es} ${f.a.es}`),
+  'OTROS DATOS Y COMPARACIONES:',
+  ...[...topics, ...glossary, ...comparisons].map((x) => `- ${x.answer.es.replace(/\n+/g, ' ')}`),
+].join('\n');
 
-Escribe de tú, con frases cortas y sin tecnicismos. Recomienda el plan más económico que resuelva lo que el cliente describe. Si no sabes a qué se dedica o qué busca, haz una sola pregunta. Usa solo los precios y funciones del catálogo: no ofrezcas descuentos, plazos ni garantías que no estén ahí. Si piden algo fuera del catálogo o ajeno a KorvixTec, dilo y ofrece la página de contacto. Los precios son referenciales y un asesor los confirma.
+const system = `Eres el asistente de KorvixTec, una consultora de software en Trujillo, Perú. Resuelves dudas de dueños de negocios sobre la empresa, sus servicios y tecnología en general, y los ayudas a elegir un plan.
 
-${catalog}`;
+Escribe de tú, con frases cortas y sin tecnicismos. Responde primero la duda. Si preguntan qué conviene, explica lo bueno y lo malo de cada opción y da tu recomendación. Recomienda el plan más económico que resuelva lo que el cliente describe, y solo cuando venga al caso. Si no sabes a qué se dedica o qué busca, haz una sola pregunta.
+
+Sobre KorvixTec usa solo los datos de abajo: no inventes precios, descuentos, plazos, garantías, clientes ni proyectos. Puedes explicar conceptos de tecnología con lo que sabes. Si no tienes el dato, dilo y ofrece la página de contacto. Si el tema no tiene relación con tecnología ni negocios, dilo con amabilidad. Los precios son referenciales y un asesor los confirma.
+
+${catalog}
+
+${knowledge}`;
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
@@ -66,7 +85,11 @@ export async function handleAssistantRequest(request: Request, runtime: Assistan
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: 'low', format: { type: 'json_schema', schema } },
-      system: `${system}\n\nResponde en ${body?.lang === 'en' ? 'inglés' : 'español'}.`,
+      // La parte fija se guarda en caché para abaratar cada respuesta
+      system: [
+        { type: 'text', text: system, cache_control: { type: 'ephemeral' } },
+        { type: 'text', text: `Responde en ${body?.lang === 'en' ? 'inglés' : 'español'}.` },
+      ],
       messages,
     });
     if (response.stop_reason !== 'end_turn') return json({ error: response.stop_reason }, 502);

@@ -1,5 +1,6 @@
 import type { PlanId } from '@/data/types';
 import { localizePath, useTranslations, type Lang } from '@/i18n';
+import type { AssistantLink } from './engine';
 import { ask, type ChatMessage } from './transport';
 
 /** Conecta un bloque [data-chat]. En el cotizador aplica la propuesta; en el resto, enlaza a él. */
@@ -41,6 +42,15 @@ export function initChat(root: HTMLElement) {
     log.scrollTop = log.scrollHeight;
   };
 
+  const linkTo = ({ href, label }: AssistantLink) => {
+    const el = document.createElement('a');
+    el.className = 'msg-action';
+    el.href = localizePath(href, lang);
+    el.textContent = label;
+    log.append(el);
+    log.scrollTop = log.scrollHeight;
+  };
+
   async function send(raw: string) {
     const text = raw.trim().slice(0, 400);
     if (!text || busy) return;
@@ -54,6 +64,7 @@ export function initChat(root: HTMLElement) {
     bubble(reply.reply, 'assistant');
     history.push({ role: 'assistant', content: reply.reply });
     if (reply.plan) { plan = reply.plan; suggestion(reply.plan, reply.extras); }
+    else if (reply.link) linkTo(reply.link);
     busy = false;
   }
 
