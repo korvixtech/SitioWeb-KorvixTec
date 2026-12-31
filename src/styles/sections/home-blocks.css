@@ -175,7 +175,7 @@
   flex-direction: column;
   padding: 28px;
   border-radius: var(--r-l);
-  background: #fff;
+  background: var(--card);
   box-shadow: inset 0 0 0 1px var(--line);
 }
 .sm h3 {
@@ -310,6 +310,29 @@
   background: rgba(255, 255, 255, 0.09);
   border-color: rgba(255, 46, 84, 0.55);
 }
+/* El primer sector va a lo ancho */
+@media (min-width: 761px) {
+  .sc:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .sc:first-child .sc-ph {
+    aspect-ratio: 16/8;
+    height: 100%;
+  }
+  .sc:first-child .sc-tx {
+    padding: clamp(24px, 4vw, 64px);
+  }
+  .sc:first-child h3 {
+    font-size: var(--t-h2);
+  }
+  .sc:first-child p {
+    max-width: 38ch;
+    font-size: var(--t-lead);
+  }
+}
 .sc-ph {
   aspect-ratio: 16/10;
   overflow: hidden;
@@ -343,7 +366,7 @@
 }
 .cl-head h2 {
   margin: 0;
-  color: var(--purple, #2b0859);
+  color: var(--brand);
   font-size: clamp(2rem, 4vw, 3.2rem);
   line-height: 1.1;
 }
@@ -356,11 +379,12 @@
   margin: 40px auto 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
-  max-width: 1160px;
+  max-width: 640px;
 }
 .cl-grid li {
+  /* Los logos de clientes necesitan fondo claro en los dos modos */
   background: #fff;
   border-radius: var(--r-m);
   height: 128px;
@@ -393,12 +417,6 @@
 }
 .m-bambas {
   --m: url(../../assets/clients/las-bambas.png);
-}
-.m-nident {
-  --m: url(../../assets/clients/nident.webp);
-  width: 180px;
-  height: 48px;
-  background: var(--coral);
 }
 
 @media (max-width: 1100px) {

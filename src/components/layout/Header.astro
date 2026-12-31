@@ -1,6 +1,7 @@
 ---
 import Logo from '@/components/ui/Logo.astro';
 import Photo from '@/components/ui/Photo.astro';
+import ThemeSwitch from '@/components/ui/ThemeSwitch.astro';
 import LangSwitch from './LangSwitch.astro';
 import MobileNav from './MobileNav.astro';
 import { navigation } from '@/config/navigation';
@@ -41,6 +42,7 @@ const to = (href: string) => localizePath(href, lang);
     </nav>
     <div class="hdr-end">
       <LangSwitch lang={lang} />
+      <ThemeSwitch lang={lang} />
       <a class="btn btn-sm" href={to('/contacto')}>{t('Contacto', 'Contact')} <i class="arr" aria-hidden="true"></i></a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mnav"><span class="when-closed">{t('Menú', 'Menu')}</span><span class="when-open">{t('Cerrar', 'Close')}</span><i class="x" aria-hidden="true"></i></button>
     </div>

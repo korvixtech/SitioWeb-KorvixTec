@@ -18,7 +18,7 @@
   font-size: clamp(2.6rem, 4.4vw, 4.2rem);
   letter-spacing: -0.065em;
   line-height: 1;
-  color: var(--purple);
+  color: var(--brand);
 }
 .stats4 span {
   display: block;

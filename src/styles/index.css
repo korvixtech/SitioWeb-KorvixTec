@@ -11,7 +11,7 @@
 @import './pages/shared.css';
 @import './pages/services.css';
 @import './pages/solutions.css';
-@import './pages/cases.css';
+@import './components/device.css';
 @import './pages/contact.css';
 @import './base/responsive.css';
 @import './layout/footer.css';
@@ -20,7 +20,6 @@
 @import './pages/legal.css';
 @import './sections/home-blocks.css';
 @import './pages/service-detail.css';
-@import './pages/cases-index.css';
 @import './pages/quote.css';
 @import './pages/legal-hero.css';
 @import './pages/company-values.css';
@@ -31,6 +30,7 @@
 @import './components/carousel.css';
 @import './components/assistant.css';
 @import './components/icons.css';
+@import './components/theme-switch.css';
 @import './components/faq.css';
 @import './sections/world.css';
 @import './sections/solutions-zigzag.css';

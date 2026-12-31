@@ -39,8 +39,8 @@
   margin: 0;
   padding: 0;
   border-radius: var(--r-l);
-  background: #fff;
-  color: var(--purple);
+  background: var(--card);
+  color: var(--brand);
   box-shadow: 0 30px 60px -34px rgba(23, 4, 51, 0.5);
   list-style: none;
 }
@@ -165,7 +165,7 @@
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   overflow: hidden;
   border-radius: var(--r-l);
-  background: #fff;
+  background: var(--card);
 }
 .pl-list p {
   display: flex;
@@ -178,7 +178,7 @@
   font-weight: 700;
 }
 .pl-list .no {
-  background: var(--cream);
+  background: var(--tint);
   color: var(--ink-2);
 }
 .pl-list i {
@@ -256,7 +256,7 @@
   padding: 20px 0;
   border: 0;
   background: none;
-  color: var(--purple);
+  color: var(--brand);
   font: inherit;
   letter-spacing: inherit;
   text-align: left;

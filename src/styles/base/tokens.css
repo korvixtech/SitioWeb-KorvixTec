@@ -1,4 +1,20 @@
+/*
+ * Colores en dos grupos:
+ *  - Marca (--purple, --coral, --cream, --violet): iguales de rol en ambos modos.
+ *  - Superficies y textos (--paper, --card, --ink, --brand…): cambian en modo oscuro.
+ * No uses #fff ni --purple para texto o tarjetas: usa --card y --brand.
+ */
 :root {
+  color-scheme: light;
+  --violet: #2b0859;
+  --night: #170433;
+  --card: #ffffff;
+  --tint: #fcead5;
+  --band: #fcead5;
+  --brand: #2b0859;
+  --coral-t: #e5173e;
+  --coral-soft: #fff6f7;
+  --line-3: #9a8faa;
   --purple: #2b0859;
   --coral: #ff2e54;
   --cream: #fcead5;
@@ -35,4 +51,32 @@
   --badge: 48px;
   --r-l: 24px;
   --radius: clamp(20px, 2.4vw, 32px);
+}
+
+/* Modo oscuro. BaseLayout pone data-theme según el dispositivo o la elección de la persona. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #120723;
+  --bone: #180b2e;
+  --card: #21113c;
+  --night: #0c0419;
+  --band: #1d0e38;
+  --tint: #331d58;
+  --cream-2: #2e1a52;
+  --purple: #3d1880;
+  --purple-2: #4d22a0;
+  --brand: #fcead5;
+  --ink: #f6f1fb;
+  --ink-2: #d6cbe6;
+  --muted: #aea1c3;
+  --line: #30204d;
+  --line-2: #44305f;
+  --line-3: #75628f;
+  --coral-t: #ff7089;
+  --coral-soft: #381431;
+  --success: #4fce90;
+  --error: #ff7d92;
+}
+[data-theme="dark"] .fld select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23fcead5' stroke-width='1.6'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
 }

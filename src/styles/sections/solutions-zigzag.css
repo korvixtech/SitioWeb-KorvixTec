@@ -49,7 +49,7 @@
 .zz-fact {
   position: absolute;
   z-index: 1;
-  background: #fff;
+  background: var(--card);
   color: var(--ink);
   box-shadow: 0 22px 44px -18px rgba(23, 4, 51, 0.38);
 }
@@ -86,7 +86,7 @@
 .zz-fact b {
   display: block;
   margin-bottom: 2px;
-  color: var(--coral-d);
+  color: var(--coral-t);
   font-family: var(--f-display);
   font-size: 1.7rem;
   letter-spacing: -0.04em;
@@ -97,7 +97,7 @@
   position: relative;
   padding: clamp(28px, 3.4vw, 52px);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--card);
   box-shadow: 0 30px 70px -44px rgba(23, 4, 51, 0.4);
 }
 .zz-n {
@@ -163,7 +163,7 @@
 /* Resto de soluciones */
 .zz-more {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin-top: clamp(48px, 5vw, 76px);
 }
@@ -185,7 +185,7 @@
   margin-left: auto;
 }
 .zz-more a:hover {
-  border-color: var(--purple);
+  border-color: var(--brand);
   background: var(--purple);
   color: #fff;
 }

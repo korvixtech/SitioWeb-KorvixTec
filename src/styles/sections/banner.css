@@ -6,7 +6,7 @@
   max-height: 1000px;
   overflow: hidden;
   color: #fff;
-  background: var(--ink);
+  background: var(--night);
 }
 .slide {
   position: absolute;
@@ -120,7 +120,7 @@
 .qform {
   grid-column: 9 / span 4;
   align-self: center;
-  background: #fff;
+  background: var(--card);
   color: var(--ink);
   padding: 34px 32px 30px;
   border-radius: 6px;

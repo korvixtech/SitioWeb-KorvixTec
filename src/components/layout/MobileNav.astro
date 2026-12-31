@@ -2,6 +2,7 @@
 import Icon from '@/components/ui/Icon.astro';
 import Logo from '@/components/ui/Logo.astro';
 import SocialLinks from '@/components/ui/SocialLinks.astro';
+import ThemeSwitch from '@/components/ui/ThemeSwitch.astro';
 import LangSwitch from './LangSwitch.astro';
 import { navigation } from '@/config/navigation';
 import { site, whatsappUrl } from '@/config/site';
@@ -34,15 +35,19 @@ const iconOf = (href: string) => icons[href.split(/[/#]/).pop()!];
     <div class="m-foot">
       <a href={whatsappUrl(t('Hola, quiero más información.', 'Hi, I would like more information.'))} target="_blank" rel="noopener">{site.phone}</a>
       <LangSwitch lang={lang} />
+      <ThemeSwitch lang={lang} text />
       <SocialLinks />
     </div>
   </div>
   {navigation.map(({ id, label, href, drop }) => drop && (
     <div class="m-view" data-view={id}>
-      <button class="m-back" type="button" data-open="main"><i class="arr" aria-hidden="true"></i>{t('Menú', 'Menu')}</button>
-      <div class="m-head"><h2>{t(label)}</h2><a class="ulink" href={to(href)}>{t('Ver todo', 'See all')}</a></div>
-      <ul class="m-tiles">
-        {drop.columns.flatMap((c) => c.links).map((link) => <li><a href={to(link.href)}><Icon name={iconOf(link.href)} size={30} />{t(link.label)}</a></li>)}
+      <div class="m-head">
+        <button class="m-back" type="button" data-open="main" aria-label={t('Volver al menú', 'Back to menu')}><i class="arr" aria-hidden="true"></i></button>
+        <h2>{t(label)}</h2>
+        <a class="ulink" href={to(href)}>{t('Ver todo', 'See all')}</a>
+      </div>
+      <ul class="m-list">
+        {drop.columns.flatMap((c) => c.links).map((link) => <li><a href={to(link.href)}><Icon name={iconOf(link.href)} size={24} /><span>{t(link.label)}</span><i class="arr" aria-hidden="true"></i></a></li>)}
       </ul>
     </div>
   ))}

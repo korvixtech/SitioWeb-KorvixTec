@@ -47,7 +47,7 @@
 .mask {
   position: relative;
   overflow: hidden;
-  background: var(--cream);
+  background: var(--tint);
 }
 .mask > img {
   position: absolute;
@@ -62,7 +62,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--bg-mask, #fff);
+  background: var(--bg-mask, var(--paper));
   transform-origin: top;
   transition: transform 1.25s var(--ease-io);
   z-index: 1;
@@ -71,7 +71,7 @@
   --bg-mask: var(--bone);
 }
 .cream .mask {
-  --bg-mask: var(--cream);
+  --bg-mask: var(--band);
 }
 .night .mask {
   --bg-mask: var(--purple);
@@ -84,6 +84,16 @@
 }
 .px {
   will-change: transform;
+}
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 /* Zoom continuo. Usa `scale` para sumarse al `transform` ligado al scroll (--z). */
 @keyframes zoom-idle {

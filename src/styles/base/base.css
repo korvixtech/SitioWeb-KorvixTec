@@ -71,7 +71,7 @@ p {
   left: 16px;
   top: -60px;
   z-index: 300;
-  background: var(--ink);
+  background: var(--night);
   color: #fff;
   padding: 10px 16px;
   transition: top 0.2s;
@@ -95,7 +95,7 @@ p {
   background: var(--bone);
 }
 .cream {
-  background: var(--cream);
+  background: var(--band);
 }
 .night {
   background: var(--purple);

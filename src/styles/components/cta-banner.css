@@ -9,7 +9,7 @@
   overflow: hidden;
   border-radius: var(--radius);
   /* Termina transparente detrás de la foto para que no asome color en el borde */
-  background: linear-gradient(var(--dir, 90deg), var(--ink) 0%, var(--purple) 42%, #7a1450 60%, #a8184a 76%, transparent 76%);
+  background: linear-gradient(var(--dir, 90deg), var(--night) 0%, var(--purple) 42%, #7a1450 60%, #a8184a 76%, transparent 76%);
   color: #fff;
 }
 .cta-tx {
@@ -42,7 +42,7 @@
 }
 .cta-b .btn {
   background: #fff;
-  color: var(--purple);
+  color: var(--violet);
 }
 .cta-b .btn:hover {
   color: #fff;
@@ -106,7 +106,7 @@
 @media (max-width: 860px) {
   .cta-b {
     grid-template-columns: minmax(0, 1fr);
-    background: linear-gradient(100deg, var(--ink), var(--purple) 50%, #7a1450);
+    background: linear-gradient(100deg, var(--night), var(--purple) 50%, #7a1450);
   }
   .cta-tx {
     padding-right: clamp(24px, 6vw, 48px);

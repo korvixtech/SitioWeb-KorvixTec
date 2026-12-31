@@ -5,7 +5,7 @@
   align-items: flex-end;
   min-height: 100svh;
   overflow: hidden;
-  background: var(--ink);
+  background: var(--night);
   color: #fff;
 }
 .sh > img {
@@ -47,7 +47,7 @@
 .sh-pick {
   padding: clamp(22px, 2.2vw, 34px);
   border-radius: var(--radius) var(--radius) clamp(48px, 6vw, 88px) var(--radius);
-  background: #fff;
+  background: var(--card);
   color: var(--ink);
 }
 .sh-pick h2 {
@@ -77,10 +77,10 @@
 }
 .sh-pick a:hover {
   padding-left: 8px;
-  color: var(--coral-d);
+  color: var(--coral-t);
 }
 .sh-pick .icon {
-  color: var(--purple);
+  color: var(--brand);
 }
 .sh-pick .arr {
   margin-left: auto;
@@ -98,7 +98,7 @@
   margin-bottom: 28px;
   overflow: hidden;
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--card);
   color: var(--fg);
   box-shadow: 0 -8px 18px -16px rgba(23, 4, 51, 0.45);
 }
@@ -118,7 +118,7 @@
 }
 .ss-q {
   margin-bottom: auto;
-  color: var(--coral-d);
+  color: color-mix(in srgb, var(--coral-t) 80%, var(--ink));
   font-size: 1.05rem;
   font-weight: 700;
 }
@@ -188,7 +188,7 @@
 .ba-h span:last-child {
   grid-column: 3;
   padding-left: 28px;
-  color: var(--coral-d);
+  color: var(--coral-t);
 }
 .ba ul {
   display: grid;
@@ -203,7 +203,7 @@
 }
 .ba .arr {
   justify-self: center;
-  color: var(--coral-d);
+  color: var(--coral-t);
 }
 .ba .a {
   padding: 26px 28px;
@@ -229,6 +229,9 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.in-list li:first-child {
+  grid-column: 1 / -1;
 }
 .in-list h3 {
   margin: 16px 0 6px;

@@ -38,14 +38,10 @@
 }
 .reto h2 b {
   font-weight: 700;
-  color: var(--purple);
+  color: var(--brand);
 }
 @media (max-width: 900px) {
   .reto {
     grid-template-columns: 1fr;
   }
-}
-.cl-grid img.cl-krono {
-  mix-blend-mode: multiply;
-  filter: brightness(1.12) contrast(1.25);
 }

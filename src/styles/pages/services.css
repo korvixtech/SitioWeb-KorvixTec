@@ -69,7 +69,7 @@
   height: 24px;
 }
 .acc-item.open .acc-h .nm {
-  color: var(--purple);
+  color: var(--brand);
 }
 .acc-b {
   display: grid;
@@ -95,7 +95,7 @@
   grid-column: 3;
   aspect-ratio: 16/10;
   overflow: hidden;
-  background: var(--cream);
+  background: var(--tint);
 }
 .acc-in .ph img {
   width: 100%;
@@ -142,7 +142,7 @@
 .split-hero .ph {
   position: relative;
   overflow: hidden;
-  background: var(--cream);
+  background: var(--tint);
 }
 .split-hero .ph img {
   position: absolute;

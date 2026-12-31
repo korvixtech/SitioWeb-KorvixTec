@@ -62,6 +62,13 @@ const business = {
     <script type="application/ld+json" set:html={JSON.stringify(business)} />
     <script is:inline>
       document.documentElement.classList.add('js');
+      /* Antes de pintar: modo guardado o, si no hay, el del dispositivo */
+      (() => {
+        let theme = null;
+        try { theme = localStorage.getItem('kt-theme'); } catch { /* sin almacenamiento */ }
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+      })();
       try {
         if (!sessionStorage.getItem('kt-visited')) { document.documentElement.classList.add('first-visit'); sessionStorage.setItem('kt-visited', '1'); }
       } catch { /* sin almacenamiento, no se muestra la precarga */ }

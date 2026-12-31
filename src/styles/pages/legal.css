@@ -43,7 +43,7 @@
 .legal-toc a:hover,
 .legal-toc a.on {
   border-color: var(--coral);
-  color: var(--coral);
+  color: var(--coral-t);
 }
 .legal-body {
   font-size: 1.02rem;
@@ -66,7 +66,7 @@
   margin-bottom: 14px;
 }
 .legal-body h2 span {
-  color: var(--coral);
+  color: var(--coral-t);
   font-size: 0.8em;
   margin-right: 10px;
 }
@@ -80,7 +80,7 @@
   gap: 6px;
 }
 .legal-body a {
-  color: var(--coral);
+  color: var(--coral-t);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

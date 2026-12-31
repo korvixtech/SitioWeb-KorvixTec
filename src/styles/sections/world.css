@@ -7,7 +7,7 @@
   padding: clamp(28px, 5vw, 84px);
   border-radius: var(--radius) var(--radius) clamp(72px, 13vw, 200px) var(--radius);
   overflow: hidden;
-  background: var(--ink);
+  background: var(--night);
   color: #fff;
   transform: scale(calc(0.86 + 0.14 * var(--z, 1)));
 }

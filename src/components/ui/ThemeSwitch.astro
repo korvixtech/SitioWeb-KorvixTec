@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '@/i18n';
+/** Cambia entre modo claro y oscuro. Si nadie lo toca, el sitio sigue la configuración del dispositivo. */
+interface Props { lang: Lang; text?: boolean }
+const { lang, text = false } = Astro.props;
+const t = useTranslations(lang);
+---
+<button class="theme-sw" type="button" data-theme-switch aria-pressed="false" aria-label={t('Modo oscuro', 'Dark mode')}>
+  <span class="theme-moon"><Icon name="moon" size={22} />{text && t('Modo oscuro', 'Dark mode')}</span>
+  <span class="theme-sun"><Icon name="sun" size={22} />{text && t('Modo claro', 'Light mode')}</span>
+</button>
+<script>import '@/scripts/theme';</script>

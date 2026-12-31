@@ -1,0 +1,33 @@
+/* ---------- Botón de modo claro u oscuro ---------- */
+.theme-sw {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--r-s);
+  font-weight: 600;
+  transition: background 0.3s;
+}
+.theme-sw:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.theme-sw span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.theme-sun,
+[data-theme="dark"] .theme-moon {
+  display: none !important;
+}
+[data-theme="dark"] .theme-sun {
+  display: inline-flex !important;
+}
+html:not(.js) .theme-sw {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .hdr-end .theme-sw {
+    margin-right: -12px;
+  }
+}

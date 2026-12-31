@@ -19,7 +19,7 @@ export function useTranslations(lang: Lang) {
   return t;
 }
 
-/** Convierte "/casos" en "/en/casos/" según el idioma, conservando ?query y #hash. */
+/** Convierte "/servicios" en "/en/servicios/" según el idioma, conservando ?query y #hash. */
 export function localizePath(path: string, lang: Lang): string {
   const [, pathname = '/', suffix = ''] = path.match(/^([^?#]*)(.*)$/) ?? [];
   const clean = pathname === '/' ? '/' : `${pathname.replace(/\/$/, '')}/`;

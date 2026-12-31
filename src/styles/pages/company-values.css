@@ -1,18 +1,12 @@
 /* ============================================================
    VALORES — tarjetas con entrada y salida
    ============================================================ */
-.stats-note {
-  margin-top: 18px;
-  font-size: 0.78rem;
-  color: var(--muted);
-  letter-spacing: 0.02em;
-}
 .hm-stats {
   padding: 0 0 clamp(60px, 7vw, 110px);
 }
 .stats4.big b {
   font-size: clamp(3rem, 6vw, 5.6rem);
-  background: linear-gradient(120deg, var(--purple) 30%, var(--coral));
+  background: linear-gradient(120deg, var(--brand) 30%, var(--coral));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

@@ -11,7 +11,7 @@
   align-self: start;
   overflow: hidden;
   color: #fff;
-  background: var(--ink);
+  background: var(--night);
 }
 .ct-side > img {
   position: absolute;
@@ -73,7 +73,7 @@
 }
 .ct-form {
   padding: calc(var(--hdr) + 60px) clamp(24px, 5vw, 96px) 90px;
-  background: #fff;
+  background: var(--card);
 }
 .ct-form h2 {
   font-size: var(--t-h2);
