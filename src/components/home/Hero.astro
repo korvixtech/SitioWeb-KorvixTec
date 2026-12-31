@@ -6,7 +6,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const slides = [
   {
-    video: 'pantalla-tactil', pos: '50% 50%', mpos: '50% 50%',
+    video: 'programador-codigo', pos: '50% 50%', mpos: '50% 50%',
     kicker: t('Consultoría de software · Trujillo, Perú', 'Software consulting · Trujillo, Peru'),
     title: t('Digitaliza tu idea:<br>tu socio en<br><span class="em">tecnología</span>', 'Bring your idea to life:<br>your technology<br><span class="em">partner</span>'),
     text: t('Páginas web, sistemas a medida y tarjetas virtuales para empresas que quieren vender y ordenar mejor.', 'Websites, custom systems and virtual cards for companies that want to sell more and run better.'),
@@ -43,7 +43,7 @@ const slides = [
           <p class="b-sub">{s.text}</p>
           <div class="b-cta">
             <a class="btn" href={localizePath('/cotizador', lang)}>{t('Cotizar mi proyecto', 'Get a quote')} <i class="arr" aria-hidden="true"></i></a>
-            <a class="btn btn-line" href={localizePath('/casos', lang)}>{t('Ver casos', 'See cases')}</a>
+            <a class="btn btn-line" href={localizePath('/servicios', lang)}>{t('Ver servicios', 'See services')}</a>
           </div>
         </div>
       );

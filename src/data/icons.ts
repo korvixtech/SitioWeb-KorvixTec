@@ -16,6 +16,7 @@ export const serviceIcons: Record<string, string> = {
 export const solutionIcons: Record<string, string> = {
   'transformacion-digital': 'rocket-launch',
   'automatizacion-empresarial': 'gear-six',
+  'sistemas-seguros': 'umbrella',
   'soluciones-empresas': 'buildings',
   'plataformas-digitales': 'devices',
   'integraciones-apis': 'plugs-connected',

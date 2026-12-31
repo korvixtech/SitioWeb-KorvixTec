@@ -1,9 +1,9 @@
 import type { Plan } from './types';
 
-/** Precios referenciales en soles (S/). Se usan en el inicio, el cotizador y el asistente. */
+/** Precios de partida en soles (S/). Se usan en el inicio, el cotizador y el asistente. */
 export const plans: Plan[] = [
   {
-    id: 'landing', price: 400,
+    id: 'landing', price: 400, from: true,
     name: { es: 'Landing page', en: 'Landing page' },
     summary: { es: 'Una página para presentar tu oferta y recibir contactos.', en: 'One page to present your offer and receive leads.' },
     includes: [
@@ -18,7 +18,7 @@ export const plans: Plan[] = [
     ],
   },
   {
-    id: 'web', price: 900,
+    id: 'web', price: 900, from: true,
     name: { es: 'Página web', en: 'Website' },
     summary: { es: 'La presencia completa de tu empresa, fácil de actualizar.', en: 'Your company’s full presence, easy to update.' },
     includes: [
@@ -34,7 +34,7 @@ export const plans: Plan[] = [
     ],
   },
   {
-    id: 'tienda', price: 1500,
+    id: 'tienda', price: 1500, from: true,
     name: { es: 'Tienda virtual', en: 'Online store' },
     summary: { es: 'Tu catálogo en línea, con pedidos que llegan a tu WhatsApp.', en: 'Your catalog online, with orders sent to your WhatsApp.' },
     includes: [

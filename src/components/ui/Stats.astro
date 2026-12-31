@@ -1,19 +1,18 @@
 ---
 import { useTranslations, type Lang } from '@/i18n';
-/** Cifras REFERENCIALES de ejemplo (la interfaz lo indica). Reemplázalas por datos reales. */
+/** Compromisos de trabajo en cifras. Son los mismos plazos que promete el resto del sitio. */
 interface Props { lang: Lang; big?: boolean }
 const { lang, big = false } = Astro.props;
 const t = useTranslations(lang);
 const stats = [
-  { before: '+', value: 50, after: '', label: t('proyectos digitales entregados', 'digital projects delivered') },
-  { before: '+', value: 35, after: '', label: t('empresas y emprendedores atendidos', 'companies and entrepreneurs served') },
-  { before: '', value: 98, after: '%', label: t('clientes que nos recomendarían', 'clients who would recommend us') },
-  { before: '', value: 48, after: 'h', label: t('para recibir una propuesta clara', 'to receive a clear proposal') },
+  { value: 48, after: 'h', label: t('para recibir tu propuesta por escrito', 'to receive your written proposal') },
+  { value: 30, after: t(' min', ' min'), label: t('de diagnóstico inicial, sin costo', 'initial assessment, free of charge') },
+  { value: 2, after: t(' sem', ' wk'), label: t('entre cada entrega que puedes probar', 'between deliveries you can try') },
+  { value: 1, after: t(' año', ' yr'), label: t('de hosting y dominio incluido en tu web', 'of hosting and domain included in your site') },
 ];
 ---
 <section class="hm-stats"><div class="wrap">
   <div class:list={['stats4', { big }]}>
-    {stats.map((s, i) => <div class={`rv d${i}`}><b>{s.before}<span data-count={s.value}>{s.value}</span>{s.after}</b><span>{s.label}</span></div>)}
+    {stats.map((s, i) => <div class={`rv d${i}`}><b><span data-count={s.value}>{s.value}</span>{s.after}</b><span>{s.label}</span></div>)}
   </div>
-  <p class="stats-note">{t('Cifras referenciales de ejemplo.', 'Reference figures shown as an example.')}</p>
 </div></section>

@@ -35,6 +35,6 @@ export function quoteText(q: Quote, lang: Lang): string {
   return [
     `${t('Plan', 'Plan')}: ${t(q.plan.name)}`,
     ...(lines.length ? [t('Adicionales:', 'Extras:'), ...lines] : []),
-    `${t('Total referencial', 'Estimated total')}: ${totalLabel(q, lang)}`,
+    `${t('Total', 'Total')}: ${totalLabel(q, lang)}`,
   ].join('\n');
 }

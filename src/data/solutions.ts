@@ -50,6 +50,19 @@ export const solutions: Solution[] = [
     }
   },
   {
+    slug: "sistemas-seguros",
+    problem: { es: "Manejo pólizas y siniestros a mano", en: "I handle policies and claims by hand" },
+    image: "g-fintech",
+    name: { es: "Sistemas para seguros", en: "Insurance systems" },
+    short: { es: "Pólizas, siniestros y renovaciones para corredores y aseguradoras.", en: "Policies, claims and renewals for brokers and insurers." },
+    points: [
+      { es: "Cotización y emisión de pólizas", en: "Policy quoting and issuing" },
+      { es: "Seguimiento de siniestros", en: "Claims tracking" },
+      { es: "Avisos de renovación y cobranza", en: "Renewal and payment reminders" },
+      { es: "Comisiones de corredores", en: "Broker commissions" }
+    ]
+  },
+  {
     slug: "soluciones-empresas",
     problem: { es: "Necesito algo pensado para mi rubro", en: "I need something built for my industry" },
     image: "p-hispanos",

@@ -27,7 +27,9 @@ export const methodology: (IconItem & { get: Localized })[] = [
   { icon: 'headset', title: { es: 'Acompañar', en: 'Support' }, text: { es: 'Lanzamiento, capacitación, soporte y mejoras.', en: 'Launch, training, support and improvements.' } , get: { es: 'Capacitación y mesa de ayuda', en: 'Training and a help desk' }},
 ];
 
+/** El primero se muestra a lo ancho. */
 export const sectors: (PhotoItem & IconItem)[] = [
+  { image: 'g-fintech', icon: 'umbrella', title: { es: 'Seguros', en: 'Insurance' }, text: { es: 'Pólizas, siniestros, renovaciones y comisiones de corredores en un solo sistema.', en: 'Policies, claims, renewals and broker commissions in one system.' } },
   { image: 'p-floristas', icon: 'storefront', title: { es: 'Retail', en: 'Retail' }, text: { es: 'Tiendas, inventario y punto de venta conectados.', en: 'Stores, inventory and point of sale, connected.' } },
   { image: 'p-doctora', icon: 'first-aid-kit', title: { es: 'Salud', en: 'Health' }, text: { es: 'Citas, historias clínicas y resultados en línea.', en: 'Appointments, records and results online.' } },
   { image: 'p-estudiante', icon: 'graduation-cap', title: { es: 'Educación', en: 'Education' }, text: { es: 'Campus virtual, matrículas y seguimiento.', en: 'Virtual campus, enrollment and tracking.' } },

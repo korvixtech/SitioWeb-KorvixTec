@@ -16,12 +16,6 @@ export interface SolutionHighlight { image: string; tag: Localized; fact: Locali
 /** `problem`: cómo lo diría el cliente. */
 export interface Solution { slug: string; problem: Localized; image: string; name: Localized; short: Localized; points: Localized[]; highlight?: SolutionHighlight }
 
-export interface CaseStudy {
-  slug: string; category: string; service: string; client: string; image: string;
-  title: Localized; sector: Localized; problem: Localized; solution: Localized;
-  results: { value: string; label: Localized }[];
-}
-
 export type PlanId = 'landing' | 'web' | 'tienda' | 'tarjeta' | 'crm' | 'sistema' | 'app';
 export interface Plan {
   id: PlanId;

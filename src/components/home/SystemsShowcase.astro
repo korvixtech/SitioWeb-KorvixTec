@@ -1,0 +1,33 @@
+---
+import Lines from '@/components/ui/Lines.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { systems } from '@/data/systems';
+import { localizePath, useTranslations, type Lang } from '@/i18n';
+/** Sistemas en paneles que se abren al pasar el cursor o hacer clic. En celular se deslizan con el dedo. */
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="sec" id="sistemas">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div><span class="label">{t('Sistemas', 'Systems')}</span><Lines text={t('Sistemas que hacemos<br>para tu operación', 'Systems we build<br>for your operation')} /></div>
+      <a class="ulink rv" href={localizePath('/soluciones', lang)}>{t('Ver soluciones', 'See solutions')} <i class="arr" aria-hidden="true"></i></a>
+    </div>
+    <div class="xp rv" data-showcase>
+      {systems.map((s, i) => (
+        <article class:list={['xp-item', { on: i === 0 }]}>
+          <Photo name={s.image} sizes="(max-width: 900px) 84vw, 900px" />
+          <button class="xp-tab" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`sistema-${s.id}`}><span><b>{t(s.name)}</b>{t(s.tag)}</span></button>
+          <div class="xp-body" id={`sistema-${s.id}`}>
+            <p class="xp-meta">{t(s.name)} · {t(s.tag)}</p>
+            <h3>{t(s.title)}</h3>
+            <ul>{s.modules.map((m) => <li>{t(m)}</li>)}</ul>
+            <a class="btn" href={localizePath(s.href, lang)} aria-label={`${s.href.startsWith('/cotizador') ? t('Cotizar', 'Get a quote') : t('Ver sistema', 'View system')}: ${t(s.name)}`}>{s.href.startsWith('/cotizador') ? t('Cotizar', 'Get a quote') : t('Ver sistema', 'View system')} <i class="arr" aria-hidden="true"></i></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<script>import '@/scripts/showcase';</script>

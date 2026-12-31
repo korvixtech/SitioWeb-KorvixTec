@@ -25,7 +25,7 @@ export const legal: Record<'terminos' | 'privacidad', LegalSection[]> = {
       blocks: [
         {
           type: "p",
-          text: { es: "Los precios mostrados en el sitio y en el cotizador inteligente son referenciales, expresados en soles (S/) y pueden no incluir impuestos. No constituyen una oferta vinculante.", en: "Prices shown on the site and in the smart quote tool are for reference, expressed in soles (S/) and may not include taxes. They are not a binding offer." }
+          text: { es: "Los precios mostrados en el sitio y en el cotizador inteligente son precios de partida («desde»), expresados en soles (S/), y pueden no incluir impuestos. No constituyen una oferta vinculante y pueden cambiar sin aviso previo.", en: "Prices shown on the site and in the smart quote tool are starting prices (“from”), expressed in soles (S/), and may not include taxes. They are not a binding offer and may change without notice." }
         },
         {
           type: "p",
@@ -42,7 +42,11 @@ export const legal: Record<'terminos' | 'privacidad', LegalSection[]> = {
         },
         {
           type: "p",
-          text: { es: "Salvo acuerdo distinto, los pagos se organizan por hitos y los cambios de alcance se cotizan por separado.", en: "Unless otherwise agreed, payments are organized by milestones and scope changes are quoted separately." }
+          text: { es: "Los pagos se realizan por avances: cada uno corresponde a una etapa del proyecto y sus montos y fechas figuran en la propuesta. Los cambios de alcance se cotizan por separado.", en: "Payments are made by milestones: each one matches a project stage, with amounts and dates set in the proposal. Scope changes are quoted separately." }
+        },
+        {
+          type: "p",
+          text: { es: "El software entregado tiene una garantía de 3 meses, contados desde la entrega, que cubre sin costo la corrección de errores de lo desarrollado. No cubre funciones nuevas, cambios hechos por terceros ni fallas de servicios externos.", en: "Delivered software has a 3-month warranty from the delivery date, covering the correction of errors in what we developed at no cost. It does not cover new features, changes made by third parties or failures of external services." }
         }
       ]
     },
@@ -56,15 +60,6 @@ export const legal: Record<'terminos' | 'privacidad', LegalSection[]> = {
         {
           type: "p",
           text: { es: "La titularidad del software desarrollado para un cliente se transfiere según lo establecido en su contrato, una vez cancelado el importe total.", en: "Ownership of software developed for a client is transferred as set out in its contract, once the full amount has been paid." }
-        }
-      ]
-    },
-    {
-      title: { es: "Casos y contenidos de ejemplo", en: "Example cases and content" },
-      blocks: [
-        {
-          type: "p",
-          text: { es: "Los casos de éxito, cifras y nombres de clientes mostrados en la sección Casos son demostrativos y ficticios, con fines ilustrativos. No representan relaciones comerciales reales.", en: "The case studies, figures and client names shown in the Cases section are demonstrative and fictitious, for illustrative purposes. They do not represent real business relationships." }
         }
       ]
     },
@@ -190,7 +185,7 @@ export const legal: Record<'terminos' | 'privacidad', LegalSection[]> = {
       blocks: [
         {
           type: "p",
-          text: { es: "Este sitio no usa cookies publicitarias. Durante tu visita guardamos en tu navegador un dato técnico para no repetir la animación de entrada; se borra al cerrar la pestaña. Si usas el asistente, lo que escribes puede enviarse a un proveedor de inteligencia artificial para generar la respuesta, así que no compartas datos sensibles en el chat.", en: "This site does not use advertising cookies. During your visit we store one technical value in your browser so the opening animation does not repeat; it is cleared when you close the tab. If you use the assistant, what you type may be sent to an artificial intelligence provider to generate the reply, so do not share sensitive data in the chat." }
+          text: { es: "Este sitio no usa cookies publicitarias. Durante tu visita guardamos en tu navegador un dato técnico para no repetir la animación de entrada; se borra al cerrar la pestaña. Si cambias entre modo claro y oscuro, guardamos esa preferencia. Si usas el asistente, lo que escribes puede enviarse a un proveedor de inteligencia artificial para generar la respuesta, así que no compartas datos sensibles en el chat.", en: "This site does not use advertising cookies. During your visit we store one technical value in your browser so the opening animation does not repeat; it is cleared when you close the tab. If you switch between light and dark mode, we store that preference. If you use the assistant, what you type may be sent to an artificial intelligence provider to generate the reply, so do not share sensitive data in the chat." }
         }
       ]
     },

@@ -1,4 +1,4 @@
-/** Paneles de casos: uno abierto a la vez, por cursor, clic o teclado. */
+/** Paneles de sistemas: uno abierto a la vez, por cursor, clic o teclado. */
 const hasMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 document.querySelectorAll<HTMLElement>('[data-showcase]').forEach((root) => {

@@ -33,13 +33,12 @@ export const navigation: NavItem[] = [
     id: 'solutions', label: { es: 'Soluciones', en: 'Solutions' }, href: '/soluciones',
     drop: {
       columns: [
-        { title: { es: 'Para tu operación', en: 'For your operation' }, links: solutionLinks.slice(0, 3) },
-        { title: { es: 'Para crecer', en: 'To grow' }, links: solutionLinks.slice(3) },
+        { title: { es: 'Para tu operación', en: 'For your operation' }, links: solutionLinks.slice(0, 4) },
+        { title: { es: 'Para crecer', en: 'To grow' }, links: solutionLinks.slice(4) },
       ],
       all: { es: 'Ver soluciones', en: 'See solutions' },
       feature: { image: 'equipo-plan', label: { es: 'Sin costo', en: 'Free' }, title: { es: 'Diagnóstico digital de 30 minutos con un especialista.', en: '30-minute digital assessment with a specialist.' }, link: { es: 'Agendar diagnóstico', en: 'Book assessment' }, href: '/contacto?tipo=diagnostico' },
     },
   },
-  { id: 'cases', label: { es: 'Casos de éxito', en: 'Case studies' }, href: '/casos' },
   { id: 'company', label: { es: 'Compañía', en: 'Company' }, href: '/compania' },
 ];
