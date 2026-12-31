@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ContactFields from '@/components/forms/ContactFields.astro';
 import Field from '@/components/forms/Field.astro';
+import Challenge from '@/components/forms/Challenge.astro';
 import FormShell from '@/components/forms/FormShell.astro';
 import Privacy from '@/components/forms/Privacy.astro';
 import Crumbs from '@/components/ui/Crumbs.astro';
@@ -45,6 +46,7 @@ const wa = whatsappUrl(t('Hola, quiero conversar sobre un proyecto.', 'Hi, I wou
             <Field form="contacto" name="message" label={t('Cuéntanos sobre tu proyecto', 'Tell us about your project')} error={t('Escribe al menos 20 caracteres', 'Write at least 20 characters')} textarea required full />
             <Privacy lang={lang} />
           </div>
+          <Challenge lang={lang} />
           <div class="form-end"><button class="btn" type="submit">{t('Enviar solicitud', 'Send request')} <i class="arr" aria-hidden="true"></i></button><span class="muted" style="font-size:.86rem">{t('Respuesta en menos de 48 horas hábiles.', 'Reply in under 48 business hours.')}</span></div>
         </FormShell>
       </div>

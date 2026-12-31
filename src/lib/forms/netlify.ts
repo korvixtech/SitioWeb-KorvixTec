@@ -7,6 +7,7 @@ export const netlifyFormSubmission: FormSubmissionAdapter = {
       attributes: {
         'data-netlify': 'true',
         'netlify-honeypot': 'bot-field',
+        'data-netlify-recaptcha': 'true',
       },
       hiddenFields: [
         { name: 'form-name', value: name },
@@ -14,6 +15,7 @@ export const netlifyFormSubmission: FormSubmissionAdapter = {
         { name: 'subject', value: 'Nueva solicitud desde la web', attributes: { 'data-remove-prefix': '' } },
       ],
       honeypotFieldName: 'bot-field',
+      challenge: { attributes: { 'data-netlify-recaptcha': 'true' }, responseField: 'g-recaptcha-response' },
     };
   },
 
@@ -31,5 +33,9 @@ export const netlifyFormSubmission: FormSubmissionAdapter = {
     });
 
     if (!response.ok) throw new Error(`form submission failed: ${response.status}`);
+  },
+
+  resetChallenge() {
+    (window as Window & { grecaptcha?: { reset?(): void } }).grecaptcha?.reset?.();
   },
 };

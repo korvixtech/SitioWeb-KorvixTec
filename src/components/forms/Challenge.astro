@@ -1,0 +1,23 @@
+---
+import { useTranslations, type Lang } from '@/i18n';
+import { getFormSubmissionAdapter } from '@/lib/forms';
+/** Casilla «No soy un robot» del proveedor de formularios. Va antes del botón de enviar; el proveedor admite una por página. */
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+const challenge = getFormSubmissionAdapter().getMarkup('').challenge;
+---
+{challenge && (
+  <div class="challenge full" data-form-challenge={challenge.responseField}>
+    <div {...challenge.attributes}></div>
+    <script is:inline>
+      /* Antes de que cargue el widget: tema del sitio y tamaño según el espacio */
+      (function (box) {
+        var widget = box.querySelector('.g-recaptcha, [data-netlify-recaptcha]');
+        if (!widget) return;
+        if (document.documentElement.dataset.theme === 'dark') widget.dataset.theme = 'dark';
+        if ((box.clientWidth || innerWidth - 40) < 304) widget.dataset.size = 'compact';
+      })(document.currentScript.parentElement);
+    </script>
+    <p class="challenge-err" role="alert" data-challenge-error hidden>{t('Marca la casilla «No soy un robot».', 'Tick the “I’m not a robot” box.')}</p>
+  </div>
+)}

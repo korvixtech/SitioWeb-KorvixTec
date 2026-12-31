@@ -1,6 +1,7 @@
 ---
 import ContactFields from '@/components/forms/ContactFields.astro';
 import Field from '@/components/forms/Field.astro';
+import Challenge from '@/components/forms/Challenge.astro';
 import FormShell from '@/components/forms/FormShell.astro';
 import Privacy from '@/components/forms/Privacy.astro';
 import Photo from '@/components/ui/Photo.astro';
@@ -56,6 +57,7 @@ const groups = [
       <FormShell name="cotizacion" lang={lang}>
         <input type="hidden" name="quote" data-quote-field />
         <div class="fgrid"><ContactFields lang={lang} form="cotizacion" /><Field form="cotizacion" name="details" label={t('Cuéntanos sobre tu negocio (opcional)', 'Tell us about your business (optional)')} textarea full /><Privacy lang={lang} /></div>
+        <Challenge lang={lang} />
         <button class="btn wz-send" type="submit">{t('Enviar solicitud', 'Send request')} <i class="arr" aria-hidden="true"></i></button>
       </FormShell>
     </section>

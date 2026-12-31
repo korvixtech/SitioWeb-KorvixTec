@@ -155,6 +155,10 @@ export const legal: Record<'terminos' | 'privacidad', LegalSection[]> = {
         {
           type: "p",
           text: { es: "No vendemos ni cedemos tus datos. Solo los compartimos con proveedores que nos prestan servicios (por ejemplo, correo o alojamiento), bajo acuerdos de confidencialidad, o cuando una autoridad lo requiera legalmente.", en: "We do not sell or transfer your data. We only share it with providers that serve us (for example, email or hosting), under confidentiality agreements, or when legally required by an authority." }
+        },
+        {
+          type: "p",
+          text: { es: "Los formularios usan Google reCAPTCHA para evitar envíos automáticos. Google recibe datos técnicos de tu navegador, como la dirección IP, y puede usar cookies, según su política de privacidad (policies.google.com/privacy) y sus condiciones (policies.google.com/terms).", en: "Our forms use Google reCAPTCHA to prevent automated submissions. Google receives technical data from your browser, such as the IP address, and may use cookies, under its privacy policy (policies.google.com/privacy) and terms (policies.google.com/terms)." }
         }
       ]
     },

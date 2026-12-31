@@ -1,4 +1,5 @@
 ---
+import Challenge from './Challenge.astro';
 import Field from './Field.astro';
 import FormShell from './FormShell.astro';
 import { services } from '@/data/services';
@@ -16,6 +17,7 @@ const t = useTranslations(lang);
     <Field form="asesoria" name="service" label={t('Me interesa', 'I’m interested in')}>
       <select name="service">{services.map((s) => <option>{t(s.name)}</option>)}<option>{t('Aún no lo sé', 'Not sure yet')}</option></select>
     </Field>
+    <Challenge lang={lang} />
     <button class="btn" type="submit">{t('Solicitar asesoría', 'Request advice')} <i class="arr" aria-hidden="true"></i></button>
     <small>{t('Sin costo ni compromiso.', 'No cost, no commitment.')}</small>
   </FormShell>
